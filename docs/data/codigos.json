@@ -2,7 +2,7 @@
  {
   "cod": "936",
   "desc": "RECOLECCION DE RESIDUOS",
-  "veces": 1874,
+  "veces": 1876,
   "cat": [
    "recoleccion"
   ]
@@ -113,7 +113,7 @@
  {
   "cod": "39424",
   "desc": "SERVICIO DE DESTRUCCION Y DISPOSICION FINAL DE MEDICAMENTOS",
-  "veces": 188,
+  "veces": 189,
   "cat": [
    "tratamiento"
   ]
