@@ -2,7 +2,7 @@
  {
   "cod": "936",
   "desc": "RECOLECCION DE RESIDUOS",
-  "veces": 1876,
+  "veces": 1901,
   "cat": [
    "recoleccion"
   ]
@@ -40,7 +40,7 @@
  {
   "cod": "63362",
   "desc": "CONTENEDOR DE RESIDUOS HOSPITALARIOS",
-  "veces": 750,
+  "veces": 751,
   "cat": [
    "contenedores",
    "especiales"
@@ -105,7 +105,7 @@
  {
   "cod": "77738",
   "desc": "GESTION DE RESIDUOS SOLIDOS INDUSTRIALES Y ASIMILABLES",
-  "veces": 239,
+  "veces": 245,
   "cat": [
    "otros"
   ]
@@ -185,7 +185,7 @@
  {
   "cod": "12701",
   "desc": "VOLQUETA",
-  "veces": 92,
+  "veces": 93,
   "cat": [
    "contenedores"
   ]
@@ -383,19 +383,19 @@
   ]
  },
  {
+  "cod": "100461",
+  "desc": "CONTENEDOR DE RESIDUOS EN PLACAS DE PLASTICO RECICLADO",
+  "veces": 13,
+  "cat": [
+   "contenedores"
+  ]
+ },
+ {
   "cod": "78800",
   "desc": "SERVICIO DE DESTRUCCION Y DISPOSICION FINAL DE VEHICULOS",
   "veces": 13,
   "cat": [
    "tratamiento"
-  ]
- },
- {
-  "cod": "100461",
-  "desc": "CONTENEDOR DE RESIDUOS EN PLACAS DE PLASTICO RECICLADO",
-  "veces": 12,
-  "cat": [
-   "contenedores"
   ]
  },
  {
