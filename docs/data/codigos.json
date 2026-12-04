@@ -2,7 +2,7 @@
  {
   "cod": "936",
   "desc": "RECOLECCION DE RESIDUOS",
-  "veces": 1903,
+  "veces": 1904,
   "cat": [
    "recoleccion"
   ]
@@ -81,7 +81,7 @@
  {
   "cod": "11847",
   "desc": "RECOLECCION DE RESIDUOS HOSPITALARIOS",
-  "veces": 370,
+  "veces": 371,
   "cat": [
    "especiales"
   ]
@@ -647,6 +647,14 @@
   ]
  },
  {
+  "cod": "67939",
+  "desc": "RECIPIENTE PARA CARRO MANUAL DE RECOLECCION DE RESIDUOS",
+  "veces": 3,
+  "cat": [
+   "recoleccion"
+  ]
+ },
+ {
   "cod": "72521",
   "desc": "BIODIGESTOR (TANQUE)",
   "veces": 3,
@@ -734,14 +742,6 @@
   "veces": 2,
   "cat": [
    "otros"
-  ]
- },
- {
-  "cod": "67939",
-  "desc": "RECIPIENTE PARA CARRO MANUAL DE RECOLECCION DE RESIDUOS",
-  "veces": 2,
-  "cat": [
-   "recoleccion"
   ]
  },
  {
