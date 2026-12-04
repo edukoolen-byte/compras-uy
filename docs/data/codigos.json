@@ -119,19 +119,19 @@
   ]
  },
  {
+  "cod": "75328",
+  "desc": "GESTION DE RESIDUOS SANITARIOS PELIGROSOS",
+  "veces": 145,
+  "cat": [
+   "especiales"
+  ]
+ },
+ {
   "cod": "67278",
   "desc": "RECIPIENTE PARA RESIDUOS",
   "veces": 143,
   "cat": [
    "otros"
-  ]
- },
- {
-  "cod": "75328",
-  "desc": "GESTION DE RESIDUOS SANITARIOS PELIGROSOS",
-  "veces": 142,
-  "cat": [
-   "especiales"
   ]
  },
  {
