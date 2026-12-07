@@ -321,7 +321,7 @@
  {
   "cod": "22536",
   "desc": "CEPILLO DE BARREDORA",
-  "veces": 19,
+  "veces": 20,
   "cat": [
    "vehiculos"
   ]
@@ -383,6 +383,14 @@
   ]
  },
  {
+  "cod": "68967",
+  "desc": "BARREDORA SOPLADORA DE ARRASTRE",
+  "veces": 13,
+  "cat": [
+   "vehiculos"
+  ]
+ },
+ {
   "cod": "100461",
   "desc": "CONTENEDOR DE RESIDUOS EN PLACAS DE PLASTICO RECICLADO",
   "veces": 13,
@@ -412,14 +420,6 @@
   "veces": 12,
   "cat": [
    "otros"
-  ]
- },
- {
-  "cod": "68967",
-  "desc": "BARREDORA SOPLADORA DE ARRASTRE",
-  "veces": 12,
-  "cat": [
-   "vehiculos"
   ]
  },
  {
