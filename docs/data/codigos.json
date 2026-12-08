@@ -120,7 +120,7 @@
  {
   "cod": "74404",
   "desc": "PANEL LED PARA ILUMINACION PROFESIONAL",
-  "veces": 546,
+  "veces": 552,
   "cat": [
    "led"
   ]
@@ -334,19 +334,19 @@
   ]
  },
  {
+  "cod": "76054",
+  "desc": "KIT DE SUSPENSION PARA PANEL LED",
+  "veces": 66,
+  "cat": [
+   "led"
+  ]
+ },
+ {
   "cod": "75158",
   "desc": "SERVICIO DE DESTRUCCION Y DISPOSICION FINAL DE MATERIAL MEDICO QUIRURGICO Y/O INSUMOS MEDICOS",
   "veces": 65,
   "cat": [
    "tratamiento"
-  ]
- },
- {
-  "cod": "76054",
-  "desc": "KIT DE SUSPENSION PARA PANEL LED",
-  "veces": 65,
-  "cat": [
-   "led"
   ]
  },
  {
