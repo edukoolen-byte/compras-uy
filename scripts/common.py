@@ -278,11 +278,37 @@ def guardar_base(base, clasif, nota=""):
     meta.update({
         "actualizado": ahora_iso(),
         "compras": len(lista),
-        "categorias": [{"id": c["id"], "nombre": c["nombre"]} for c in clasif.config["categorias"]],
+        "grupos": clasif.config.get("grupos", []),
+        "categorias": [{"id": c["id"], "nombre": c["nombre"], "grupo": c.get("grupo", "")}
+                       for c in clasif.config["categorias"]],
+        "cotizaciones_uyu": clasif.config.get("alertas", {}).get("cotizaciones_uyu", {}),
     })
     if nota:
         meta["nota"] = nota
     guardar_json(ARCHIVO_META, meta)
+
+
+def total_usd(c, cotizaciones):
+    """Monto adjudicado total de la compra, convertido a USD (None si no hay montos)."""
+    usd = cotizaciones.get("USD")
+    total, hay = 0.0, False
+    for a in c.get("adjudicaciones", []):
+        for it in a.get("items", []):
+            if it.get("total") is None:
+                continue
+            tasa = cotizaciones.get(it.get("moneda") or "UYU")
+            if tasa is None or not usd:
+                continue
+            total += it["total"] * tasa / usd
+            hay = True
+    return round(total, 2) if hay else None
+
+
+def reclasificar(base, clasif):
+    """Vuelve a aplicar las reglas a toda la base y saca lo que ya no aplica."""
+    for cid in list(base):
+        if not clasif.compra(base[cid]):
+            del base[cid]
 
 
 def ahora_iso():

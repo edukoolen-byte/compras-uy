@@ -41,7 +41,7 @@ def main():
     estado["vistos"] = (del_feed + [v for v in estado["vistos"] if v not in s])[:20000]
     cm.guardar_json(cm.ARCHIVO_ESTADO, estado)
     cm.guardar_base(base, clasif)
-    print(f"Base: {len(base)} compras de higiene urbana. Eventos relevantes: {len(eventos_alerta)}")
+    print(f"Base: {len(base)} compras. Eventos relevantes: {len(eventos_alerta)}")
 
     alertas.enviar(eventos_alerta, clasif.config.get("alertas", {}))
 

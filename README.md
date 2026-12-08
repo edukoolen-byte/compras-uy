@@ -1,20 +1,20 @@
-# Monitor de compras estatales · Higiene urbana · Uruguay
+# Monitor de compras estatales · Uruguay
 
-Sigue automáticamente las compras del Estado uruguayo publicadas por ARCE y se queda solo con las de **higiene urbana**:
+Sigue automáticamente las compras del Estado uruguayo publicadas por ARCE en cuatro rubros:
 
-- contenedores
-- camiones y equipos
-- servicios de recolección y barrido
-- transferencia de residuos
-- tratamiento y disposición final
-- residuos especiales/sanitarios
+1. **Residuos:** contenedores, camiones y equipos, recolección y barrido, transferencia, tratamiento y disposición final, residuos especiales.
+2. **Luminarias LED / alumbrado público.**
+3. **Telegestión / medición inteligente:** telegestión de alumbrado, telemedida, lectura remota, AMI. No incluye SCADA.
+4. **Medidores** de agua, electricidad y gas.
 
 Qué hace:
 
 - **Cada 2 horas** baja las novedades de ARCE (llamados, aclaraciones, prórrogas, adjudicaciones).
 - Guarda el **histórico desde 2018**: quién compró, quién ganó, a qué precio.
-- Publica una **página web** con llamados abiertos, adjudicaciones y precios, ranking de proveedores y organismos, y tu propio seguimiento.
-- Te manda un **mail** cada vez que aparece un llamado o una adjudicación del rubro.
+- Publica una **página web** con filtro por rubro (o subrubro), casilla **"Solo intendencias"**, adjudicaciones y precios, ranking de proveedores y organismos, y tu propio seguimiento.
+- Manda un **mail** por cada novedad grande:
+  - **Adjudicaciones:** las que superan **USD 100.000**. Los pesos se convierten con la cotización de `config/rubros.json`.
+  - **Llamados:** ARCE no publica el presupuesto, así que se avisa según el tipo de procedimiento, que suele superar ese monto: licitación pública, licitación abreviada, expresiones de interés y compra por excepción.
 
 Todo corre gratis en GitHub. No hace falta tener la computadora prendida.
 
@@ -84,14 +84,16 @@ Cada novedad del rubro crea un "issue" en el repositorio y GitHub te manda un ma
 
 - Si no te llegan, revisá en <https://github.com/settings/notifications> que **Email** esté activado para "Participating, @mentions and custom" y "Watching".
 - Para apagarlas, en `config/rubros.json` cambiá `"activas": true` por `false`.
+- El monto mínimo (`monto_minimo_usd`), los procedimientos que disparan aviso de llamados y las cotizaciones (`cotizaciones_uyu`) también se cambian en `config/rubros.json`.
 
-## Afinar qué se considera "higiene urbana"
+## Afinar qué entra en cada rubro
 
 Las reglas están en `config/rubros.json`. Para editarlo, abrí el archivo en GitHub y tocá el lápiz.
 
 - **`incluir`:** palabras o frases que hacen que un ítem entre en el rubro. Se comparan en minúsculas y sin tildes.
 - **`excluir`:** frases que lo sacan. Por ejemplo, "placa compactadora" es maquinaria vial, no de residuos.
 - **`codigos`:** códigos del catálogo de ARCE que entran siempre. En `docs/data/codigos.json` ves qué códigos aparecieron y cuántas veces, para sumarlos.
+- Cada categoría tiene un `grupo`: residuos, alumbrado, telegestion o medidores.
 - La categoría **"Otros con residuos (revisar)"** atrapa lo que menciona residuos pero no encaja en las demás. Sirve para descubrir cosas nuevas y no genera alertas.
 
 Las reglas nuevas se aplican a lo que entra desde ese momento. Para reclasificar el pasado, corré otra vez **Carga historica**.

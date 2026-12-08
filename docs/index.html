@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compras Higiene Urbana UY</title>
+<title>Compras Estatales UY</title>
 <style>
 :root{
   --bg:#f6f5f1; --panel:#ffffff; --ink:#1d2421; --muted:#66706b; --line:#e2e0d8;
@@ -30,6 +30,7 @@ main{max-width:1400px;margin:auto;padding:16px 24px 60px}
 .filtros input[type=search]{min-width:260px;flex:1;max-width:420px}
 .btn{font:inherit;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .btn:hover{border-color:var(--acc)}
+.chk{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;white-space:nowrap}
 .cont{margin-left:auto;color:var(--muted);font-size:13px}
 .tarjeta{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:auto}
 table{border-collapse:collapse;width:100%;font-size:13px}
@@ -74,7 +75,7 @@ a{color:var(--acc)}
 </head>
 <body>
 <header>
-  <h1>Compras estatales · Higiene urbana · Uruguay</h1>
+  <h1>Compras estatales · Uruguay</h1>
   <div class="sub" id="sub">Cargando datos…</div>
   <nav id="tabs"></nav>
 </header>
@@ -82,6 +83,7 @@ a{color:var(--acc)}
   <div class="filtros" id="filtros">
     <input type="search" id="fTexto" placeholder="Buscar: organismo, objeto, ítem, proveedor…">
     <select id="fRubro"><option value="">Todos los rubros</option></select>
+    <label class="chk"><input type="checkbox" id="fInt"> Solo intendencias</label>
     <select id="fOrg"><option value="">Todos los organismos</option></select>
     <select id="fAnio"><option value="">Todos los años</option></select>
     <button class="btn" id="bCsv" title="Descargar lo que se ve, para abrir en Excel">Descargar Excel (CSV)</button>
@@ -102,7 +104,7 @@ const TABS = [
   {id:"mio", t:"Mi seguimiento"},
 ];
 const ESTADOS_MIOS = ["", "Para analizar", "Cotizando", "Presentada", "Ganada", "Perdida", "Descartada"];
-let COMPRAS = [], META = {}, CATS = {}, tab = "abiertos", orden = {}, filas = [];
+let COMPRAS = [], META = {}, CATS = {}, GRUPO_DE = {}, tab = "abiertos", orden = {}, filas = [];
 
 // ---------- utilidades
 const $ = s => document.querySelector(s);
@@ -130,6 +132,8 @@ function totales(c){
   return t;
 }
 const chips = c => c.categorias.map(k => `<span class="chip">${esc(CATS[k]||k)}</span>`).join("");
+const objeto = c => { const d = (c.descripcion||"").trim(); if (d.length > 3) return d;
+  const it = c.items[0] || (c.adjudicaciones[0]||{items:[]}).items[0]; return it ? it.desc + (c.items.length + c.adjudicaciones.reduce((n,a)=>n+a.items.length,0) > 1 ? " (y otros ítems)" : "") : (c.titulo || "Sin descripción"); };
 const anio = iso => iso ? iso.slice(0,4) : "";
 
 // ---------- carga
@@ -138,20 +142,25 @@ Promise.all([
   fetch("data/meta.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {}),
 ]).then(([c, m]) => {
   COMPRAS = c; META = m;
-  (m.categorias||[]).forEach(x => CATS[x.id] = x.nombre);
+  (m.categorias||[]).forEach(x => { CATS[x.id] = x.nombre; GRUPO_DE[x.id] = x.grupo; });
   for (const x of COMPRAS) x._txt = norm([x.id, x.organismo, x.titulo, x.descripcion, x.tipo,
     ...x.items.map(i => i.desc), ...x.adjudicaciones.map(a => a.proveedor)].join(" "));
-  $("#sub").textContent = `${fNum(COMPRAS.length)} compras del rubro · actualizado ${fFH(m.actualizado)} · fuente: ARCE (datos abiertos OCDS)`;
+  $("#sub").textContent = `${fNum(COMPRAS.length)} compras · residuos, alumbrado LED, telegestión y medidores · actualizado ${fFH(m.actualizado)} · fuente: ARCE (datos abiertos OCDS)`;
   armarFiltros(); armarTabs(); render();
 }).catch(e => { $("#sub").textContent = "No se pudieron cargar los datos: " + e; });
 
 function armarFiltros(){
-  for (const [k,v] of Object.entries(CATS)) $("#fRubro").insertAdjacentHTML("beforeend", `<option value="${esc(k)}">${esc(v)}</option>`);
+  const grupos = META.grupos && META.grupos.length ? META.grupos : [{id:"", nombre:"Rubros"}];
+  for (const g of grupos){
+    const cats = (META.categorias||[]).filter(c => (c.grupo||"") === g.id);
+    $("#fRubro").insertAdjacentHTML("beforeend", `<optgroup label="${esc(g.nombre)}">${g.id ? `<option value="g:${esc(g.id)}">Todo: ${esc(g.nombre)}</option>` : ""}${cats.map(c => `<option value="${esc(c.id)}">&nbsp;&nbsp;${esc(c.nombre)}</option>`).join("")}</optgroup>`);
+  }
   const orgs = [...new Set(COMPRAS.map(c => c.organismo).filter(Boolean))].sort((a,b) => a.localeCompare(b,"es"));
   for (const o of orgs) $("#fOrg").insertAdjacentHTML("beforeend", `<option>${esc(o)}</option>`);
   const anios = [...new Set(COMPRAS.map(c => anio(c.publicado)).filter(Boolean))].sort().reverse();
   for (const a of anios) $("#fAnio").insertAdjacentHTML("beforeend", `<option>${a}</option>`);
-  ["#fTexto","#fRubro","#fOrg","#fAnio"].forEach(s => $(s).addEventListener("input", render));
+  ["#fTexto","#fRubro","#fOrg","#fAnio","#fInt"].forEach(s => $(s).addEventListener("input", render));
+  try { const f = JSON.parse(localStorage.getItem("filtros") || "{}"); if (f.r && $("#fRubro").querySelector(`option[value="${f.r}"]`)) $("#fRubro").value = f.r; $("#fInt").checked = !!f.i; } catch(e){}
   $("#bCsv").onclick = descargarCsv;
 }
 function armarTabs(){
@@ -160,8 +169,10 @@ function armarTabs(){
   $("#tabs").querySelectorAll("button").forEach(b => b.onclick = () => { tab = b.dataset.t; armarTabs(); render(); });
 }
 function filtradas(){
-  const q = norm($("#fTexto").value).split(" ").filter(Boolean), r = $("#fRubro").value, o = $("#fOrg").value, a = $("#fAnio").value;
-  return COMPRAS.filter(c => (!r || c.categorias.includes(r)) && (!o || c.organismo === o) && (!a || anio(c.publicado) === a)
+  const q = norm($("#fTexto").value).split(" ").filter(Boolean), r = $("#fRubro").value, o = $("#fOrg").value, a = $("#fAnio").value, soloInt = $("#fInt").checked;
+  try { localStorage.setItem("filtros", JSON.stringify({r, i:soloInt})); } catch(e){}
+  const okRubro = c => !r || (r.startsWith("g:") ? c.categorias.some(k => GRUPO_DE[k] === r.slice(2)) : c.categorias.includes(r));
+  return COMPRAS.filter(c => okRubro(c) && (!soloInt || /^intendencia\b/i.test(c.organismo)) && (!o || c.organismo === o) && (!a || anio(c.publicado) === a)
     && q.every(w => c._txt.includes(w)));
 }
 
@@ -191,7 +202,7 @@ function conectar(abrir){
 const colCompra = [
   {k:"publicado", t:"Publicado", h:c => fFecha(c.publicado)},
   {k:"organismo", t:"Organismo"},
-  {k:"desc", t:"Objeto", cls:"desc", v:c => c.descripcion, h:c => `<b>${esc(c.descripcion || c.titulo)}</b><div class="peq">${esc(c.titulo)} · ${esc(c.tipo)}</div>${chips(c)}`},
+  {k:"desc", t:"Objeto", cls:"desc", v:c => objeto(c), h:c => `<b>${esc(objeto(c))}</b><div class="peq">${esc(c.titulo)} · ${esc(c.tipo)}</div>${chips(c)}`},
 ];
 function render(){
   const v = $("#vista"), C = filtradas();
@@ -267,7 +278,7 @@ function detalle(c){
   $("#panel").innerHTML = `
     <button class="btn cerrar" onclick="cerrar()">Cerrar</button>
     <div class="peq">Compra ${esc(c.id)} · ${esc(c.titulo)}</div>
-    <h2>${esc(c.descripcion || c.titulo)}</h2>
+    <h2>${esc(objeto(c))}</h2>
     <div>${chips(c)} <span class="est ${cls}">${e}</span></div>
     <dl>
       <dt>Organismo</dt><dd>${esc(c.organismo)}</dd>

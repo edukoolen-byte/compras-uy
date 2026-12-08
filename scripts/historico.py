@@ -132,6 +132,9 @@ def main():
 
     clasif = cm.Clasificador()
     base = cm.cargar_base()
+    antes = len(base)
+    cm.reclasificar(base, clasif)
+    print(f"Reclasificación con las reglas actuales: {antes} -> {len(base)} compras")
     zips = urls_zip()
     print(f"ZIP anuales disponibles: {sorted(zips)}")
 

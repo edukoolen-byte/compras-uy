@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Reglas para detectar compras de higiene urbana. Los textos se comparan en minúsculas y sin tildes. 'incluir' y 'excluir' son expresiones regulares. 'codigos' son códigos del catálogo ARCE (classification.id) que se aceptan siempre, sin importar el texto. Ver docs/data/codigos.json para descubrir códigos nuevos.",
+  "_ayuda": "Reglas para clasificar compras. Los textos se comparan en minúsculas y sin tildes. 'incluir' y 'excluir' son expresiones regulares. 'codigos' son códigos del catálogo ARCE (classification.id) que se aceptan siempre. 'grupo' es el rubro grande al que pertenece cada categoría. Ver docs/data/codigos.json para descubrir códigos nuevos.",
   "categorias": [
     {
       "id": "contenedores",
@@ -17,7 +17,8 @@
       "excluir": [
         "\\bcontenedor(es)? (maritimo|de laboratorio|de muestras|isotermico|para muestras|hermetico)"
       ],
-      "codigos": []
+      "codigos": [],
+      "grupo": "residuos"
     },
     {
       "id": "vehiculos",
@@ -37,7 +38,8 @@
         "\\b(placa|rodillo|pison|canguro|vibro|vibrador|vibratori)\\b.{0,20}compactador",
         "\\bcompactador(a)? (de suelo|de placa|vibratori|manual|tipo pison|de tierra|de asfalto)"
       ],
-      "codigos": []
+      "codigos": [],
+      "grupo": "residuos"
     },
     {
       "id": "recoleccion",
@@ -51,7 +53,8 @@
       "excluir": [
         "\\bresiduos (hospitalarios|sanitarios|peligrosos|biologicos|patologicos|contaminados|quimicos|especiales|electronicos|industriales)"
       ],
-      "codigos": []
+      "codigos": [],
+      "grupo": "residuos"
     },
     {
       "id": "transferencia",
@@ -61,7 +64,8 @@
         "\\btransferencia de (los )?residuos"
       ],
       "excluir": [],
-      "codigos": []
+      "codigos": [],
+      "grupo": "residuos"
     },
     {
       "id": "tratamiento",
@@ -79,7 +83,8 @@
         "\\bvalorizacion de residuos"
       ],
       "excluir": [],
-      "codigos": []
+      "codigos": [],
+      "grupo": "residuos"
     },
     {
       "id": "especiales",
@@ -88,6 +93,106 @@
         "\\bresiduos (hospitalarios|sanitarios|peligrosos|biologicos|patologicos|contaminados|quimicos|especiales|electronicos|industriales)"
       ],
       "excluir": [],
+      "codigos": [],
+      "grupo": "residuos"
+    },
+    {
+      "id": "alumbrado_publico",
+      "grupo": "alumbrado",
+      "nombre": "Alumbrado público",
+      "incluir": [
+        "\\balumbrado (publico|vial|urbano|exterior|de calles|de plazas)",
+        "\\bluminarias? (viales?|publicas?|de calle|urbanas?|de alumbrado|para alumbrado|tipo vial|ornamentales?|peatonales?)",
+        "\\b(columnas?|brazos?|postes?) (metalic\\w* )?(de|para) (alumbrado|luminaria)",
+        "\\b(recambio|sustitucion|modernizacion|eficiencia energetica)\\b.{0,40}\\b(alumbrado|luminarias)"
+      ],
+      "excluir": [],
+      "codigos": []
+    },
+    {
+      "id": "led",
+      "grupo": "alumbrado",
+      "nombre": "Luminarias y lámparas (LED y otras)",
+      "incluir": [
+        "\\bluminarias?\\b",
+        "\\b(lampara|lamparas|tubo|tubos|proyector|proyectores|reflector|reflectores|farol|faroles|foco|focos|artefacto|artefactos|panel|paneles|plafon|plafones|downlight|campana|campanas)\\b.{0,40}\\bled\\b",
+        "\\bled\\b.{0,25}\\b(\\d+ ?w|watts?|lm|lumen|e27|e40|t8|g13|iluminacion)"
+      ],
+      "excluir": [
+        "\\b(pantalla|pantallas|monitor|monitores|televisor|tv|cartel|carteleria|display|indicador|linterna|linternas|semaforo|baliza|balizas|tira|tiras|guirnalda)\\b"
+      ],
+      "codigos": []
+    },
+    {
+      "id": "telegestion_alumbrado",
+      "grupo": "telegestion",
+      "nombre": "Telegestión de alumbrado",
+      "incluir": [
+        "\\b(telegestion|telecontrol|gestion remota|control remoto)\\b.{0,40}\\b(alumbrado|luminarias?)",
+        "\\b(alumbrado|luminarias?)\\b.{0,40}\\b(telegestion|telecontrol|gestion remota)",
+        "\\bnodos?\\b.{0,30}\\b(telegestion|nema|zhaga|luminaria|alumbrado|controlador)",
+        "\\bcontrolador(es)? (de|para) luminarias?",
+        "\\b(fotocontrol|fotocelula)\\w*\\b.{0,30}\\b(inteligente|nema|zhaga|7 ?pin|telegestion)"
+      ],
+      "excluir": [
+        "\\bscada\\b"
+      ],
+      "codigos": []
+    },
+    {
+      "id": "medicion_inteligente",
+      "grupo": "telegestion",
+      "nombre": "Telemedida / medición inteligente",
+      "incluir": [
+        "\\b(medicion|medidores?|contadores?) inteligentes?",
+        "\\b(telemedida|telemedicion|telelectura|tele ?lectura|lectura remota|lectura a distancia|medicion remota)\\b",
+        "\\b(ami|amr|smart ?meter\\w*)\\b",
+        "\\bconcentrador(es)? (de datos|de medidores|de lectura)",
+        "\\btelegestion\\b"
+      ],
+      "excluir": [
+        "\\bscada\\b",
+        "\\b(alumbrado|luminaria)",
+        "\\b(nodo|nodos|nema|zhaga)\\b"
+      ],
+      "codigos": []
+    },
+    {
+      "id": "medidor_agua",
+      "grupo": "medidores",
+      "nombre": "Medidores de agua",
+      "incluir": [
+        "\\b(medidor|medidores|contador|contadores|micromedidor|micromedidores)\\b.{0,15}\\b(de |para )?(agua|caudal)",
+        "\\bmicromedi(dor|dores|cion)\\b",
+        "\\b(medidor|medidores)\\b.{0,40}\\b(chorro unico|multichorro|volumetric\\w*|velocimetric\\w*|woltman|r ?(80|100|160|200|250|315|400|500|800)|\\d{2,3} ?mm|dn ?\\d+|clase (b|c)\\b)"
+      ],
+      "excluir": [
+        "\\b(ph|presion|oxigeno|nivel|cloro|turbidez|conductividad)\\b"
+      ],
+      "codigos": []
+    },
+    {
+      "id": "medidor_electrico",
+      "grupo": "medidores",
+      "nombre": "Medidores de electricidad",
+      "incluir": [
+        "\\b(medidor|medidores|contador|contadores)\\b.{0,20}\\b(de )?(energia|electric\\w*|electronic\\w*|kwh|monofasic\\w*|trifasic\\w*|bidireccional\\w*|prepago|activa|reactiva)"
+      ],
+      "excluir": [
+        "\\b(medidor|medidores) de (aislacion|aislamiento|resistencia|tierra|campo|radiacion)\\b"
+      ],
+      "codigos": []
+    },
+    {
+      "id": "medidor_gas",
+      "grupo": "medidores",
+      "nombre": "Medidores de gas",
+      "incluir": [
+        "\\b(medidor|medidores|contador|contadores)\\b.{0,15}\\b(de |para )?gas\\b"
+      ],
+      "excluir": [
+        "\\b(detector|analizador)\\b"
+      ],
       "codigos": []
     },
     {
@@ -100,12 +205,62 @@
       "excluir": [
         "\\b(bolsa|bolsas|guante|guantes|tacho|tachos|papel|desechable|desechables)\\b"
       ],
-      "codigos": []
+      "codigos": [],
+      "grupo": "residuos"
     }
   ],
   "alertas": {
     "activas": true,
-    "categorias": ["contenedores", "vehiculos", "recoleccion", "transferencia", "tratamiento", "especiales"],
+    "categorias": [
+      "contenedores",
+      "vehiculos",
+      "recoleccion",
+      "transferencia",
+      "tratamiento",
+      "especiales",
+      "alumbrado_publico",
+      "led",
+      "telegestion_alumbrado",
+      "medicion_inteligente",
+      "medidor_agua",
+      "medidor_electrico",
+      "medidor_gas"
+    ],
+    "monto_minimo_usd": 100000,
+    "_ayuda_llamados": "Los llamados de ARCE no publican presupuesto. Se avisa de los llamados cuyo procedimiento suele superar el monto mínimo (lista de abajo). Las adjudicaciones se filtran por monto real.",
+    "procedimientos_llamado": [
+      "Licitación Pública",
+      "Licitación Abreviada",
+      "Llamado a Expresiones de Interés",
+      "PFI - Licitación pública nacional",
+      "PFI - Licitación pública internacional",
+      "Compra por Excepción"
+    ],
+    "_ayuda_cotizaciones": "Pesos uruguayos por unidad de cada moneda. Actualizar cada tanto (BCU / INE).",
+    "cotizaciones_uyu": {
+      "UYU": 1,
+      "USD": 40.2,
+      "UYI": 6.72,
+      "EUR": 46.5
+    },
     "maximo_por_corrida": 15
-  }
+  },
+  "grupos": [
+    {
+      "id": "residuos",
+      "nombre": "Residuos"
+    },
+    {
+      "id": "alumbrado",
+      "nombre": "Luminarias LED / alumbrado"
+    },
+    {
+      "id": "telegestion",
+      "nombre": "Telegestión / medición inteligente"
+    },
+    {
+      "id": "medidores",
+      "nombre": "Medidores (agua, luz, gas)"
+    }
+  ]
 }
