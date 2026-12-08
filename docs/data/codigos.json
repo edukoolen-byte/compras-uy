@@ -2,7 +2,7 @@
  {
   "cod": "936",
   "desc": "RECOLECCION DE RESIDUOS",
-  "veces": 1905,
+  "veces": 1906,
   "cat": [
    "recoleccion"
   ]
@@ -24,7 +24,7 @@
  {
   "cod": "74594",
   "desc": "RECOLECCION DE RESIDUOS SANITARIOS PELIGROSOS",
-  "veces": 1422,
+  "veces": 1423,
   "cat": [
    "especiales"
   ]
@@ -57,7 +57,7 @@
  {
   "cod": "8808",
   "desc": "ARRENDAMIENTO DE VOLQUETA",
-  "veces": 726,
+  "veces": 727,
   "cat": [
    "contenedores"
   ]
@@ -289,7 +289,7 @@
  {
   "cod": "9056",
   "desc": "LEVANTE DE VOLQUETA",
-  "veces": 25,
+  "veces": 26,
   "cat": [
    "contenedores"
   ]
