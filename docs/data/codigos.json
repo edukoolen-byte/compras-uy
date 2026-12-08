@@ -2,7 +2,7 @@
  {
   "cod": "0",
   "desc": "LEVANTE DE VOLUMINOSOS",
-  "veces": 3289,
+  "veces": 3712,
   "cat": [
    "alumbrado_publico",
    "contenedores",
@@ -23,7 +23,7 @@
  {
   "cod": "10499",
   "desc": "LAMPARA LED",
-  "veces": 2943,
+  "veces": 3483,
   "cat": [
    "led"
   ]
@@ -31,7 +31,7 @@
  {
   "cod": "67301",
   "desc": "TUBO DE LUZ LED",
-  "veces": 2514,
+  "veces": 3035,
   "cat": [
    "led"
   ]
@@ -47,7 +47,7 @@
  {
   "cod": "69388",
   "desc": "FOCO LED",
-  "veces": 1443,
+  "veces": 1764,
   "cat": [
    "led"
   ]
@@ -71,7 +71,15 @@
  {
   "cod": "71699",
   "desc": "LUMINARIA PARA LAMPARA LED",
-  "veces": 863,
+  "veces": 1038,
+  "cat": [
+   "led"
+  ]
+ },
+ {
+  "cod": "67384",
+  "desc": "REFLECTOR PARA LAMPARA LED",
+  "veces": 773,
   "cat": [
    "led"
   ]
@@ -102,17 +110,17 @@
   ]
  },
  {
-  "cod": "67384",
-  "desc": "REFLECTOR PARA LAMPARA LED",
-  "veces": 609,
+  "cod": "72945",
+  "desc": "LUMINARIA PARA TUBO LED",
+  "veces": 655,
   "cat": [
    "led"
   ]
  },
  {
-  "cod": "72945",
-  "desc": "LUMINARIA PARA TUBO LED",
-  "veces": 578,
+  "cod": "74404",
+  "desc": "PANEL LED PARA ILUMINACION PROFESIONAL",
+  "veces": 546,
   "cat": [
    "led"
   ]
@@ -123,14 +131,6 @@
   "veces": 464,
   "cat": [
    "contenedores"
-  ]
- },
- {
-  "cod": "74404",
-  "desc": "PANEL LED PARA ILUMINACION PROFESIONAL",
-  "veces": 393,
-  "cat": [
-   "led"
   ]
  },
  {
@@ -176,7 +176,7 @@
  {
   "cod": "65852",
   "desc": "LUMINARIA TIPO TORTUGA",
-  "veces": 195,
+  "veces": 233,
   "cat": [
    "led"
   ]
@@ -187,6 +187,22 @@
   "veces": 189,
   "cat": [
    "tratamiento"
+  ]
+ },
+ {
+  "cod": "76647",
+  "desc": "ARTEFACTO DE ILUMINACION LED DE EMERGENCIA",
+  "veces": 167,
+  "cat": [
+   "led"
+  ]
+ },
+ {
+  "cod": "75604",
+  "desc": "LAMPARA DICROICA LED",
+  "veces": 150,
+  "cat": [
+   "led"
   ]
  },
  {
@@ -203,14 +219,6 @@
   "veces": 143,
   "cat": [
    "otros"
-  ]
- },
- {
-  "cod": "76647",
-  "desc": "ARTEFACTO DE ILUMINACION LED DE EMERGENCIA",
-  "veces": 140,
-  "cat": [
-   "led"
   ]
  },
  {
@@ -238,9 +246,9 @@
   ]
  },
  {
-  "cod": "75604",
-  "desc": "LAMPARA DICROICA LED",
-  "veces": 113,
+  "cod": "77384",
+  "desc": "REGLETA PARA TUBO LED",
+  "veces": 111,
   "cat": [
    "led"
   ]
@@ -270,6 +278,14 @@
   ]
  },
  {
+  "cod": "4118",
+  "desc": "COLUMNA DE HORMIGON DE BASE RECTANGULAR PARA ALUMBRADO PUBLICO",
+  "veces": 95,
+  "cat": [
+   "alumbrado_publico"
+  ]
+ },
+ {
   "cod": "12701",
   "desc": "VOLQUETA",
   "veces": 93,
@@ -278,9 +294,9 @@
   ]
  },
  {
-  "cod": "77384",
-  "desc": "REGLETA PARA TUBO LED",
-  "veces": 93,
+  "cod": "76879",
+  "desc": "MARCO DE ADOSAR PARA PANEL LED",
+  "veces": 90,
   "cat": [
    "led"
   ]
@@ -294,6 +310,14 @@
   ]
  },
  {
+  "cod": "3135",
+  "desc": "MEDIDOR DE DISTANCIA ELECTRONICO",
+  "veces": 87,
+  "cat": [
+   "medidor_electrico"
+  ]
+ },
+ {
   "cod": "10355",
   "desc": "LUMINARIA DE ADOSAR TIPO FLUORESCENTE",
   "veces": 86,
@@ -302,33 +326,9 @@
   ]
  },
  {
-  "cod": "3135",
-  "desc": "MEDIDOR DE DISTANCIA ELECTRONICO",
-  "veces": 81,
-  "cat": [
-   "medidor_electrico"
-  ]
- },
- {
-  "cod": "4118",
-  "desc": "COLUMNA DE HORMIGON DE BASE RECTANGULAR PARA ALUMBRADO PUBLICO",
-  "veces": 74,
-  "cat": [
-   "alumbrado_publico"
-  ]
- },
- {
-  "cod": "76879",
-  "desc": "MARCO DE ADOSAR PARA PANEL LED",
-  "veces": 67,
-  "cat": [
-   "led"
-  ]
- },
- {
   "cod": "70566",
   "desc": "TUBO LED CON EQUIPO AUTONOMO DE EMERGENCIA",
-  "veces": 67,
+  "veces": 73,
   "cat": [
    "led"
   ]
@@ -342,11 +342,27 @@
   ]
  },
  {
+  "cod": "76054",
+  "desc": "KIT DE SUSPENSION PARA PANEL LED",
+  "veces": 65,
+  "cat": [
+   "led"
+  ]
+ },
+ {
   "cod": "31839",
   "desc": "CONTENEDOR DE BIOSEGURIDAD PARA RESIDUOS",
   "veces": 62,
   "cat": [
    "contenedores"
+  ]
+ },
+ {
+  "cod": "289",
+  "desc": "ZOCALO PARA LUMINARIA",
+  "veces": 62,
+  "cat": [
+   "led"
   ]
  },
  {
@@ -358,8 +374,8 @@
   ]
  },
  {
-  "cod": "289",
-  "desc": "ZOCALO PARA LUMINARIA",
+  "cod": "73901",
+  "desc": "LUMINARIA COLGANTE PARA INTERIOR",
   "veces": 56,
   "cat": [
    "led"
@@ -374,10 +390,11 @@
   ]
  },
  {
-  "cod": "76054",
-  "desc": "KIT DE SUSPENSION PARA PANEL LED",
-  "veces": 52,
+  "cod": "13031",
+  "desc": "BRAZO SOPORTE PARA LUMINARIA DE ALUMBRADO PUBLICO",
+  "veces": 53,
   "cat": [
+   "alumbrado_publico",
    "led"
   ]
  },
@@ -398,18 +415,9 @@
   ]
  },
  {
-  "cod": "13031",
-  "desc": "BRAZO SOPORTE PARA LUMINARIA DE ALUMBRADO PUBLICO",
+  "cod": "13257",
+  "desc": "REPARACION DE LUMINARIA",
   "veces": 47,
-  "cat": [
-   "alumbrado_publico",
-   "led"
-  ]
- },
- {
-  "cod": "73901",
-  "desc": "LUMINARIA COLGANTE PARA INTERIOR",
-  "veces": 46,
   "cat": [
    "led"
   ]
@@ -417,15 +425,7 @@
  {
   "cod": "67298",
   "desc": "LUMINARIA DE ADOSAR CON EQUIPO AUTONOMO DE EMERGENCIA",
-  "veces": 42,
-  "cat": [
-   "led"
-  ]
- },
- {
-  "cod": "9057",
-  "desc": "LUMINARIA PARA INTEMPERIE",
-  "veces": 38,
+  "veces": 46,
   "cat": [
    "led"
   ]
@@ -433,15 +433,23 @@
  {
   "cod": "8193",
   "desc": "CAJA DE CHAPA PARA MEDIDOR CON LLAVE MONOFASICA",
-  "veces": 38,
+  "veces": 43,
   "cat": [
    "medidor_electrico"
   ]
  },
  {
-  "cod": "13257",
-  "desc": "REPARACION DE LUMINARIA",
-  "veces": 38,
+  "cod": "69835",
+  "desc": "LUMINARIA SOLAR LED",
+  "veces": 41,
+  "cat": [
+   "led"
+  ]
+ },
+ {
+  "cod": "9057",
+  "desc": "LUMINARIA PARA INTEMPERIE",
+  "veces": 40,
   "cat": [
    "led"
   ]
@@ -449,7 +457,7 @@
  {
   "cod": "68021",
   "desc": "ARTEFACTO CON BRAZO PARA ALUMBRADO PUBLICO",
-  "veces": 37,
+  "veces": 40,
   "cat": [
    "alumbrado_publico"
   ]
@@ -457,9 +465,17 @@
  {
   "cod": "7831",
   "desc": "LUMINARIA FRESNEL",
-  "veces": 36,
+  "veces": 39,
   "cat": [
    "led"
+  ]
+ },
+ {
+  "cod": "75933",
+  "desc": "COLUMNA DE HORMIGON DE BASE OCTOGONAL PARA ALUMBRADO PUBLICO",
+  "veces": 36,
+  "cat": [
+   "alumbrado_publico"
   ]
  },
  {
@@ -471,19 +487,19 @@
   ]
  },
  {
-  "cod": "75933",
-  "desc": "COLUMNA DE HORMIGON DE BASE OCTOGONAL PARA ALUMBRADO PUBLICO",
-  "veces": 34,
+  "cod": "78334",
+  "desc": "LAMPARA PL LED",
+  "veces": 35,
   "cat": [
-   "alumbrado_publico"
+   "led"
   ]
  },
  {
-  "cod": "69835",
-  "desc": "LUMINARIA SOLAR LED",
-  "veces": 32,
+  "cod": "13721",
+  "desc": "MEDIDOR DE ENERGIA ELECTRICA",
+  "veces": 33,
   "cat": [
-   "led"
+   "medidor_electrico"
   ]
  },
  {
@@ -500,6 +516,22 @@
   "veces": 30,
   "cat": [
    "contenedores"
+  ]
+ },
+ {
+  "cod": "10356",
+  "desc": "LUMINARIA DIFUSORA DE ADOSAR",
+  "veces": 29,
+  "cat": [
+   "led"
+  ]
+ },
+ {
+  "cod": "76790",
+  "desc": "FAROL LED",
+  "veces": 29,
+  "cat": [
+   "led"
   ]
  },
  {
@@ -535,33 +567,17 @@
   ]
  },
  {
-  "cod": "78334",
-  "desc": "LAMPARA PL LED",
+  "cod": "74535",
+  "desc": "ARTEFACTO SEÑALIZADOR LED DE EMERGENCIA AUTONOMO",
   "veces": 26,
   "cat": [
    "led"
   ]
  },
  {
-  "cod": "13721",
-  "desc": "MEDIDOR DE ENERGIA ELECTRICA",
-  "veces": 25,
-  "cat": [
-   "medidor_electrico"
-  ]
- },
- {
-  "cod": "10356",
-  "desc": "LUMINARIA DIFUSORA DE ADOSAR",
-  "veces": 25,
-  "cat": [
-   "led"
-  ]
- },
- {
-  "cod": "74535",
-  "desc": "ARTEFACTO SEÑALIZADOR LED DE EMERGENCIA AUTONOMO",
-  "veces": 25,
+  "cod": "13057",
+  "desc": "LUMINARIA TIPO FAROLA COLONIAL",
+  "veces": 26,
   "cat": [
    "led"
   ]
@@ -583,9 +599,25 @@
   ]
  },
  {
-  "cod": "13057",
-  "desc": "LUMINARIA TIPO FAROLA COLONIAL",
+  "cod": "9311",
+  "desc": "REFLECTOR DE ALUMINIO PARA LUMINARIA",
   "veces": 24,
+  "cat": [
+   "led"
+  ]
+ },
+ {
+  "cod": "67936",
+  "desc": "MANTENIMIENTO DE LUMINARIA",
+  "veces": 24,
+  "cat": [
+   "led"
+  ]
+ },
+ {
+  "cod": "7833",
+  "desc": "LUMINARIA DE EMBUTIR PARA LAMPARA DICROICA",
+  "veces": 23,
   "cat": [
    "led"
   ]
@@ -607,11 +639,11 @@
   ]
  },
  {
-  "cod": "76790",
-  "desc": "FAROL LED",
+  "cod": "4119",
+  "desc": "COLUMNA DE HORMIGON OCTOGONAL TRONCOCONICA DE 9 M DE ALTURA PARA ALUMBRADO PUBLICO",
   "veces": 22,
   "cat": [
-   "led"
+   "alumbrado_publico"
   ]
  },
  {
@@ -623,18 +655,27 @@
   ]
  },
  {
-  "cod": "7833",
-  "desc": "LUMINARIA DE EMBUTIR PARA LAMPARA DICROICA",
-  "veces": 22,
+  "cod": "77984",
+  "desc": "CLIP PARA PANEL LED",
+  "veces": 21,
   "cat": [
    "led"
   ]
  },
  {
-  "cod": "67936",
-  "desc": "MANTENIMIENTO DE LUMINARIA",
+  "cod": "67297",
+  "desc": "LUMINARIA DE EMBUTIR CON EQUIPO AUTONOMO DE EMERGENCIA",
   "veces": 21,
   "cat": [
+   "led"
+  ]
+ },
+ {
+  "cod": "13642",
+  "desc": "REFRACTOR PARA LUMINARIA DE ALUMBRADO PUBLICO",
+  "veces": 21,
+  "cat": [
+   "alumbrado_publico",
    "led"
   ]
  },
@@ -647,27 +688,19 @@
   ]
  },
  {
-  "cod": "67297",
-  "desc": "LUMINARIA DE EMBUTIR CON EQUIPO AUTONOMO DE EMERGENCIA",
-  "veces": 20,
-  "cat": [
-   "led"
-  ]
- },
- {
-  "cod": "9311",
-  "desc": "REFLECTOR DE ALUMINIO PARA LUMINARIA",
-  "veces": 20,
-  "cat": [
-   "led"
-  ]
- },
- {
-  "cod": "4119",
-  "desc": "COLUMNA DE HORMIGON OCTOGONAL TRONCOCONICA DE 9 M DE ALTURA PARA ALUMBRADO PUBLICO",
+  "cod": "79637",
+  "desc": "LUMINARIA TIPO APLIQUE UNIDIRECCIONAL EXTERIOR",
   "veces": 19,
   "cat": [
-   "alumbrado_publico"
+   "led"
+  ]
+ },
+ {
+  "cod": "12485",
+  "desc": "LUMINARIA TIPO PROYECTOR PARA LAMPARA DE DESCARGA",
+  "veces": 18,
+  "cat": [
+   "led"
   ]
  },
  {
@@ -676,15 +709,6 @@
   "veces": 18,
   "cat": [
    "medidor_agua"
-  ]
- },
- {
-  "cod": "13642",
-  "desc": "REFRACTOR PARA LUMINARIA DE ALUMBRADO PUBLICO",
-  "veces": 18,
-  "cat": [
-   "alumbrado_publico",
-   "led"
   ]
  },
  {
@@ -712,14 +736,6 @@
   ]
  },
  {
-  "cod": "12485",
-  "desc": "LUMINARIA TIPO PROYECTOR PARA LAMPARA DE DESCARGA",
-  "veces": 17,
-  "cat": [
-   "led"
-  ]
- },
- {
   "cod": "71698",
   "desc": "LUMINARIA PARA PISO",
   "veces": 17,
@@ -741,6 +757,22 @@
   "veces": 15,
   "cat": [
    "otros"
+  ]
+ },
+ {
+  "cod": "10351",
+  "desc": "LUMINARIA DE EMBUTIR PARA LAMPARA E27",
+  "veces": 15,
+  "cat": [
+   "led"
+  ]
+ },
+ {
+  "cod": "9683",
+  "desc": "LUMINARIA DE ADOSAR PARA LAMPARA DICROICA (TIPO SPOT)",
+  "veces": 15,
+  "cat": [
+   "led"
   ]
  },
  {
@@ -768,8 +800,8 @@
   ]
  },
  {
-  "cod": "9683",
-  "desc": "LUMINARIA DE ADOSAR PARA LAMPARA DICROICA (TIPO SPOT)",
+  "cod": "74712",
+  "desc": "LUMINARIA ESTROBOSCOPICA LED",
   "veces": 14,
   "cat": [
    "led"
@@ -800,8 +832,8 @@
   ]
  },
  {
-  "cod": "10351",
-  "desc": "LUMINARIA DE EMBUTIR PARA LAMPARA E27",
+  "cod": "78660",
+  "desc": "INSTALACION DE PANEL LED",
   "veces": 13,
   "cat": [
    "led"
@@ -821,6 +853,14 @@
   "veces": 12,
   "cat": [
    "otros"
+  ]
+ },
+ {
+  "cod": "74279",
+  "desc": "LAMPARA LED UV",
+  "veces": 12,
+  "cat": [
+   "led"
   ]
  },
  {
@@ -848,14 +888,6 @@
   ]
  },
  {
-  "cod": "79637",
-  "desc": "LUMINARIA TIPO APLIQUE UNIDIRECCIONAL EXTERIOR",
-  "veces": 11,
-  "cat": [
-   "led"
-  ]
- },
- {
   "cod": "67215",
   "desc": "MANTENIMENTO DE TRITURADORA DE RESIDUOS SANITARIOS",
   "veces": 11,
@@ -864,24 +896,8 @@
   ]
  },
  {
-  "cod": "77984",
-  "desc": "CLIP PARA PANEL LED",
-  "veces": 11,
-  "cat": [
-   "led"
-  ]
- },
- {
-  "cod": "78660",
-  "desc": "INSTALACION DE PANEL LED",
-  "veces": 11,
-  "cat": [
-   "led"
-  ]
- },
- {
-  "cod": "74712",
-  "desc": "LUMINARIA ESTROBOSCOPICA LED",
+  "cod": "80500",
+  "desc": "REFLECTOR LED VIAL 105W",
   "veces": 11,
   "cat": [
    "led"
@@ -920,11 +936,35 @@
   ]
  },
  {
-  "cod": "74279",
-  "desc": "LAMPARA LED UV",
+  "cod": "77961",
+  "desc": "SOPORTE ARTICULADO PARA LUMINARIA",
   "veces": 10,
   "cat": [
    "led"
+  ]
+ },
+ {
+  "cod": "100508",
+  "desc": "LUMINARIA LED TIPO BARRA UV",
+  "veces": 10,
+  "cat": [
+   "led"
+  ]
+ },
+ {
+  "cod": "73913",
+  "desc": "LUMINARIA TIPO FAROLA CONICA",
+  "veces": 10,
+  "cat": [
+   "led"
+  ]
+ },
+ {
+  "cod": "79670",
+  "desc": "NODO PARA SISTEMA DE GESTION REMOTA DE ALUMBRADO",
+  "veces": 10,
+  "cat": [
+   "telegestion_alumbrado"
   ]
  },
  {
@@ -944,14 +984,6 @@
   ]
  },
  {
-  "cod": "73913",
-  "desc": "LUMINARIA TIPO FAROLA CONICA",
-  "veces": 9,
-  "cat": [
-   "led"
-  ]
- },
- {
   "cod": "74315",
   "desc": "BOMBA TRITURADORA DE RESIDUOS SANITARIOS",
   "veces": 8,
@@ -965,22 +997,6 @@
   "veces": 8,
   "cat": [
    "recoleccion"
-  ]
- },
- {
-  "cod": "79670",
-  "desc": "NODO PARA SISTEMA DE GESTION REMOTA DE ALUMBRADO",
-  "veces": 8,
-  "cat": [
-   "telegestion_alumbrado"
-  ]
- },
- {
-  "cod": "77961",
-  "desc": "SOPORTE ARTICULADO PARA LUMINARIA",
-  "veces": 8,
-  "cat": [
-   "led"
   ]
  },
  {
@@ -1013,6 +1029,22 @@
   "veces": 7,
   "cat": [
    "otros"
+  ]
+ },
+ {
+  "cod": "37041",
+  "desc": "MEDIDOR DE ACTIVIDAD DE AGUA",
+  "veces": 7,
+  "cat": [
+   "medidor_agua"
+  ]
+ },
+ {
+  "cod": "66807",
+  "desc": "INSTALACION DE MEDIDOR DE ENERGIA ELECTRICA",
+  "veces": 7,
+  "cat": [
+   "medidor_electrico"
   ]
  },
  {
@@ -1056,6 +1088,22 @@
   ]
  },
  {
+  "cod": "74029",
+  "desc": "CHIP PARA REFLECTOR LED",
+  "veces": 6,
+  "cat": [
+   "led"
+  ]
+ },
+ {
+  "cod": "100423",
+  "desc": "CONFECCION DE COLUMNA PARA ALUMBRADO PUBLICO",
+  "veces": 6,
+  "cat": [
+   "alumbrado_publico"
+  ]
+ },
+ {
   "cod": "9724",
   "desc": "LUMINARIA DE USO INDUSTRIAL",
   "veces": 6,
@@ -1069,14 +1117,6 @@
   "veces": 6,
   "cat": [
    "vehiculos"
-  ]
- },
- {
-  "cod": "80500",
-  "desc": "REFLECTOR LED VIAL 105W",
-  "veces": 6,
-  "cat": [
-   "led"
   ]
  },
  {
@@ -1110,14 +1150,6 @@
   "veces": 6,
   "cat": [
    "led"
-  ]
- },
- {
-  "cod": "37041",
-  "desc": "MEDIDOR DE ACTIVIDAD DE AGUA",
-  "veces": 6,
-  "cat": [
-   "medidor_agua"
   ]
  },
  {
@@ -1161,6 +1193,30 @@
   ]
  },
  {
+  "cod": "83118",
+  "desc": "LUMINARIA DE SUSPENSION LED 100W",
+  "veces": 5,
+  "cat": [
+   "led"
+  ]
+ },
+ {
+  "cod": "75579",
+  "desc": "REPUESTO Y/O ACCESORIO PARA MEDIDOR DE ACTIVIDAD DE AGUA",
+  "veces": 5,
+  "cat": [
+   "medidor_agua"
+  ]
+ },
+ {
+  "cod": "4120",
+  "desc": "COLUMNA DE HORMIGON OCTOGONAL TRONCOCONICA DE 12.2 M DE ALTURA PARA ALUMBRADO PUBLICO",
+  "veces": 5,
+  "cat": [
+   "alumbrado_publico"
+  ]
+ },
+ {
   "cod": "67353",
   "desc": "LUMINARIA COLGANTE INDUSTRIAL CON EQUIPO AUTONOMO DE EMERGENCIA",
   "veces": 5,
@@ -1171,14 +1227,6 @@
  {
   "cod": "10359",
   "desc": "LUMINARIA COLGANTE PARA LAMPARA FLUORESCENTE COMPACTA",
-  "veces": 5,
-  "cat": [
-   "led"
-  ]
- },
- {
-  "cod": "74029",
-  "desc": "CHIP PARA REFLECTOR LED",
   "veces": 5,
   "cat": [
    "led"
@@ -1241,22 +1289,6 @@
   ]
  },
  {
-  "cod": "4120",
-  "desc": "COLUMNA DE HORMIGON OCTOGONAL TRONCOCONICA DE 12.2 M DE ALTURA PARA ALUMBRADO PUBLICO",
-  "veces": 4,
-  "cat": [
-   "alumbrado_publico"
-  ]
- },
- {
-  "cod": "66807",
-  "desc": "INSTALACION DE MEDIDOR DE ENERGIA ELECTRICA",
-  "veces": 4,
-  "cat": [
-   "medidor_electrico"
-  ]
- },
- {
   "cod": "13037",
   "desc": "EQUIPO AUXILIAR PARA LUMINARIA (SODIO ALTA PRESION) TIPO EURO 2",
   "veces": 4,
@@ -1307,19 +1339,43 @@
   ]
  },
  {
-  "cod": "83118",
-  "desc": "LUMINARIA DE SUSPENSION LED 100W",
+  "cod": "102271",
+  "desc": "ARTEFACTO PARA ALUMBRADO PUBLICO",
+  "veces": 3,
+  "cat": [
+   "alumbrado_publico"
+  ]
+ },
+ {
+  "cod": "81179",
+  "desc": "LUMINARIA TORTUGAS PLASTICAS 100W BLANCA",
   "veces": 3,
   "cat": [
    "led"
   ]
  },
  {
-  "cod": "100423",
-  "desc": "CONFECCION DE COLUMNA PARA ALUMBRADO PUBLICO",
+  "cod": "99973",
+  "desc": "LAMPARA LED PARA CULTIVO INTERIOR",
   "veces": 3,
   "cat": [
-   "alumbrado_publico"
+   "led"
+  ]
+ },
+ {
+  "cod": "65909",
+  "desc": "LUMINARIA SUSPENDIDA PARA TUBO FLUORESCENTE",
+  "veces": 3,
+  "cat": [
+   "led"
+  ]
+ },
+ {
+  "cod": "67345",
+  "desc": "LUMINARIA PARA CUADRO",
+  "veces": 3,
+  "cat": [
+   "led"
   ]
  },
  {
@@ -1352,14 +1408,6 @@
   "veces": 3,
   "cat": [
    "medicion_inteligente"
-  ]
- },
- {
-  "cod": "75579",
-  "desc": "REPUESTO Y/O ACCESORIO PARA MEDIDOR DE ACTIVIDAD DE AGUA",
-  "veces": 3,
-  "cat": [
-   "medidor_agua"
   ]
  },
  {
@@ -1411,6 +1459,55 @@
   ]
  },
  {
+  "cod": "70314",
+  "desc": "LUMINARIA BOLARDO",
+  "veces": 2,
+  "cat": [
+   "led"
+  ]
+ },
+ {
+  "cod": "6968",
+  "desc": "MEDIDOR DE CAUDAL DE GAS",
+  "veces": 2,
+  "cat": [
+   "medidor_agua",
+   "medidor_gas"
+  ]
+ },
+ {
+  "cod": "101058",
+  "desc": "LUMINARIA TIPO PERFIL LED DE ALUMINIO CON DIFUSOR",
+  "veces": 2,
+  "cat": [
+   "led"
+  ]
+ },
+ {
+  "cod": "70148",
+  "desc": "MODULO DE TELEMEDIDA DE CONSUMO DE AGUA POTABLE",
+  "veces": 2,
+  "cat": [
+   "medicion_inteligente"
+  ]
+ },
+ {
+  "cod": "101676",
+  "desc": "LUMINARIA PARA CILITICA",
+  "veces": 2,
+  "cat": [
+   "led"
+  ]
+ },
+ {
+  "cod": "63934",
+  "desc": "MEDIDOR DE KVARH TRIFASICO",
+  "veces": 2,
+  "cat": [
+   "medidor_electrico"
+  ]
+ },
+ {
   "cod": "100977",
   "desc": "MEDIDOR DE CALIDAD DE AGUA",
   "veces": 2,
@@ -1427,27 +1524,11 @@
   ]
  },
  {
-  "cod": "99973",
-  "desc": "LAMPARA LED PARA CULTIVO INTERIOR",
-  "veces": 2,
-  "cat": [
-   "led"
-  ]
- },
- {
   "cod": "80100",
   "desc": "ESTACION DE DESECHOS PARA BIOTERIO",
   "veces": 2,
   "cat": [
    "otros"
-  ]
- },
- {
-  "cod": "67345",
-  "desc": "LUMINARIA PARA CUADRO",
-  "veces": 2,
-  "cat": [
-   "led"
   ]
  },
  {
@@ -1595,6 +1676,22 @@
   ]
  },
  {
+  "cod": "92401",
+  "desc": "MEDIDOR POTENCIAS TRIFASICAS DIRECTAS",
+  "veces": 1,
+  "cat": [
+   "medidor_electrico"
+  ]
+ },
+ {
+  "cod": "93395",
+  "desc": "PANEL DE MEDIDORES DE ENERGIA",
+  "veces": 1,
+  "cat": [
+   "medidor_electrico"
+  ]
+ },
+ {
   "cod": "5506",
   "desc": "BARREDORA MECANICA DE CALLE AUTO PROPULSADA DE SUCCION",
   "veces": 1,
@@ -1603,16 +1700,24 @@
   ]
  },
  {
-  "cod": "100508",
-  "desc": "LUMINARIA LED TIPO BARRA UV",
+  "cod": "92164",
+  "desc": "TAPA DE PROT P/BORNES MEDIDOR MONOFASICO",
   "veces": 1,
   "cat": [
-   "led"
+   "medidor_electrico"
   ]
  },
  {
-  "cod": "101058",
-  "desc": "LUMINARIA TIPO PERFIL LED DE ALUMINIO CON DIFUSOR",
+  "cod": "101438",
+  "desc": "DESCARGADOR PARA MEDIDOR ELECTRICO",
+  "veces": 1,
+  "cat": [
+   "medidor_electrico"
+  ]
+ },
+ {
+  "cod": "81177",
+  "desc": "LUMINARIA TRIPODE CON FAROS 2 HALOGENOS",
   "veces": 1,
   "cat": [
    "led"
@@ -1627,35 +1732,11 @@
   ]
  },
  {
-  "cod": "81179",
-  "desc": "LUMINARIA TORTUGAS PLASTICAS 100W BLANCA",
-  "veces": 1,
-  "cat": [
-   "led"
-  ]
- },
- {
-  "cod": "70148",
-  "desc": "MODULO DE TELEMEDIDA DE CONSUMO DE AGUA POTABLE",
-  "veces": 1,
-  "cat": [
-   "medicion_inteligente"
-  ]
- },
- {
   "cod": "34641",
   "desc": "MASTIL PARA INSTALACION DE LUMINARIA DE PISTA",
   "veces": 1,
   "cat": [
    "led"
-  ]
- },
- {
-  "cod": "63934",
-  "desc": "MEDIDOR DE KVARH TRIFASICO",
-  "veces": 1,
-  "cat": [
-   "medidor_electrico"
   ]
  },
  {
@@ -1733,14 +1814,6 @@
  {
   "cod": "13034",
   "desc": "DIFUSOR OPAL PARA LUMINARIA ESFERICA",
-  "veces": 1,
-  "cat": [
-   "led"
-  ]
- },
- {
-  "cod": "65909",
-  "desc": "LUMINARIA SUSPENDIDA PARA TUBO FLUORESCENTE",
   "veces": 1,
   "cat": [
    "led"
