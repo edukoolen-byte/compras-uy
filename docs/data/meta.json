@@ -1,35 +1,101 @@
 {
- "actualizado": "2026-12-08T17:20:47Z",
+ "actualizado": "2026-12-08T17:56:07Z",
  "compras": 7494,
  "nota": "Todavía sin datos: corré la carga histórica.",
  "categorias": [
   {
    "id": "contenedores",
-   "nombre": "Contenedores"
+   "nombre": "Contenedores",
+   "grupo": "residuos"
   },
   {
    "id": "vehiculos",
-   "nombre": "Camiones y equipos"
+   "nombre": "Camiones y equipos",
+   "grupo": "residuos"
   },
   {
    "id": "recoleccion",
-   "nombre": "Servicio de recolección y barrido"
+   "nombre": "Servicio de recolección y barrido",
+   "grupo": "residuos"
   },
   {
    "id": "transferencia",
-   "nombre": "Transferencia de residuos"
+   "nombre": "Transferencia de residuos",
+   "grupo": "residuos"
   },
   {
    "id": "tratamiento",
-   "nombre": "Tratamiento y disposición final"
+   "nombre": "Tratamiento y disposición final",
+   "grupo": "residuos"
   },
   {
    "id": "especiales",
-   "nombre": "Residuos especiales / sanitarios"
+   "nombre": "Residuos especiales / sanitarios",
+   "grupo": "residuos"
+  },
+  {
+   "id": "alumbrado_publico",
+   "nombre": "Alumbrado público",
+   "grupo": "alumbrado"
+  },
+  {
+   "id": "led",
+   "nombre": "Luminarias y lámparas (LED y otras)",
+   "grupo": "alumbrado"
+  },
+  {
+   "id": "telegestion_alumbrado",
+   "nombre": "Telegestión de alumbrado",
+   "grupo": "telegestion"
+  },
+  {
+   "id": "medicion_inteligente",
+   "nombre": "Telemedida / medición inteligente",
+   "grupo": "telegestion"
+  },
+  {
+   "id": "medidor_agua",
+   "nombre": "Medidores de agua",
+   "grupo": "medidores"
+  },
+  {
+   "id": "medidor_electrico",
+   "nombre": "Medidores de electricidad",
+   "grupo": "medidores"
+  },
+  {
+   "id": "medidor_gas",
+   "nombre": "Medidores de gas",
+   "grupo": "medidores"
   },
   {
    "id": "otros",
-   "nombre": "Otros con residuos (revisar)"
+   "nombre": "Otros con residuos (revisar)",
+   "grupo": "residuos"
   }
- ]
+ ],
+ "grupos": [
+  {
+   "id": "residuos",
+   "nombre": "Residuos"
+  },
+  {
+   "id": "alumbrado",
+   "nombre": "Luminarias LED / alumbrado"
+  },
+  {
+   "id": "telegestion",
+   "nombre": "Telegestión / medición inteligente"
+  },
+  {
+   "id": "medidores",
+   "nombre": "Medidores (agua, luz, gas)"
+  }
+ ],
+ "cotizaciones_uyu": {
+  "UYU": 1,
+  "USD": 40.2,
+  "UYI": 6.72,
+  "EUR": 46.5
+ }
 }
