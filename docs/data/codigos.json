@@ -23,7 +23,7 @@
  {
   "cod": "10499",
   "desc": "LAMPARA LED",
-  "veces": 3483,
+  "veces": 3484,
   "cat": [
    "led"
   ]
@@ -63,7 +63,7 @@
  {
   "cod": "67250",
   "desc": "PALA PARA RESIDUOS",
-  "veces": 1119,
+  "veces": 1120,
   "cat": [
    "otros"
   ]
@@ -79,7 +79,7 @@
  {
   "cod": "67384",
   "desc": "REFLECTOR PARA LAMPARA LED",
-  "veces": 773,
+  "veces": 774,
   "cat": [
    "led"
   ]
@@ -112,7 +112,7 @@
  {
   "cod": "72945",
   "desc": "LUMINARIA PARA TUBO LED",
-  "veces": 655,
+  "veces": 656,
   "cat": [
    "led"
   ]
@@ -176,7 +176,7 @@
  {
   "cod": "65852",
   "desc": "LUMINARIA TIPO TORTUGA",
-  "veces": 233,
+  "veces": 234,
   "cat": [
    "led"
   ]
@@ -744,6 +744,14 @@
   ]
  },
  {
+  "cod": "9683",
+  "desc": "LUMINARIA DE ADOSAR PARA LAMPARA DICROICA (TIPO SPOT)",
+  "veces": 16,
+  "cat": [
+   "led"
+  ]
+ },
+ {
   "cod": "76682",
   "desc": "MEZCLA PARA EXTRACCION PARA ANALISIS DE RESIDUOS DE PLAGUICIDAS",
   "veces": 16,
@@ -762,14 +770,6 @@
  {
   "cod": "10351",
   "desc": "LUMINARIA DE EMBUTIR PARA LAMPARA E27",
-  "veces": 15,
-  "cat": [
-   "led"
-  ]
- },
- {
-  "cod": "9683",
-  "desc": "LUMINARIA DE ADOSAR PARA LAMPARA DICROICA (TIPO SPOT)",
   "veces": 15,
   "cat": [
    "led"
