@@ -71,7 +71,7 @@
  {
   "cod": "71699",
   "desc": "LUMINARIA PARA LAMPARA LED",
-  "veces": 1038,
+  "veces": 1040,
   "cat": [
    "led"
   ]
@@ -134,17 +134,17 @@
   ]
  },
  {
-  "cod": "11699",
-  "desc": "BOLSA DE POLIETILENO PARA RESIDUOS HOSPITALARIOS CON PICTOGRAMA",
-  "veces": 385,
+  "cod": "11847",
+  "desc": "RECOLECCION DE RESIDUOS HOSPITALARIOS",
+  "veces": 386,
   "cat": [
    "especiales"
   ]
  },
  {
-  "cod": "11847",
-  "desc": "RECOLECCION DE RESIDUOS HOSPITALARIOS",
-  "veces": 371,
+  "cod": "11699",
+  "desc": "BOLSA DE POLIETILENO PARA RESIDUOS HOSPITALARIOS CON PICTOGRAMA",
+  "veces": 385,
   "cat": [
    "especiales"
   ]
@@ -168,7 +168,7 @@
  {
   "cod": "77738",
   "desc": "GESTION DE RESIDUOS SOLIDOS INDUSTRIALES Y ASIMILABLES",
-  "veces": 245,
+  "veces": 246,
   "cat": [
    "otros"
   ]
@@ -336,7 +336,7 @@
  {
   "cod": "76054",
   "desc": "KIT DE SUSPENSION PARA PANEL LED",
-  "veces": 67,
+  "veces": 68,
   "cat": [
    "led"
   ]
