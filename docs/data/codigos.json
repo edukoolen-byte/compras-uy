@@ -63,7 +63,7 @@
  {
   "cod": "67250",
   "desc": "PALA PARA RESIDUOS",
-  "veces": 1120,
+  "veces": 1121,
   "cat": [
    "otros"
   ]
@@ -104,7 +104,7 @@
  {
   "cod": "8808",
   "desc": "ARRENDAMIENTO DE VOLQUETA",
-  "veces": 727,
+  "veces": 728,
   "cat": [
    "contenedores"
   ]
@@ -224,7 +224,7 @@
  {
   "cod": "67377",
   "desc": "TRANSPORTE DE RESIDUOS",
-  "veces": 137,
+  "veces": 139,
   "cat": [
    "recoleccion"
   ]
@@ -304,7 +304,7 @@
  {
   "cod": "5705",
   "desc": "CAMION COMPACTADOR DE RESIDUOS DE CARGA TRASERA",
-  "veces": 87,
+  "veces": 88,
   "cat": [
    "vehiculos"
   ]
