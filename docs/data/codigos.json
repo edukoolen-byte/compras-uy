@@ -23,7 +23,7 @@
  {
   "cod": "10499",
   "desc": "LAMPARA LED",
-  "veces": 3486,
+  "veces": 3487,
   "cat": [
    "led"
   ]
@@ -31,7 +31,7 @@
  {
   "cod": "67301",
   "desc": "TUBO DE LUZ LED",
-  "veces": 3035,
+  "veces": 3037,
   "cat": [
    "led"
   ]
@@ -39,7 +39,7 @@
  {
   "cod": "936",
   "desc": "RECOLECCION DE RESIDUOS",
-  "veces": 1906,
+  "veces": 1908,
   "cat": [
    "recoleccion"
   ]
@@ -47,7 +47,7 @@
  {
   "cod": "69388",
   "desc": "FOCO LED",
-  "veces": 1767,
+  "veces": 1768,
   "cat": [
    "led"
   ]
@@ -87,7 +87,7 @@
  {
   "cod": "63362",
   "desc": "CONTENEDOR DE RESIDUOS HOSPITALARIOS",
-  "veces": 751,
+  "veces": 752,
   "cat": [
    "contenedores",
    "especiales"
@@ -96,7 +96,7 @@
  {
   "cod": "14667",
   "desc": "RECIPIENTE CON TAPA PARA RESIDUOS",
-  "veces": 740,
+  "veces": 742,
   "cat": [
    "otros"
   ]
@@ -176,7 +176,7 @@
  {
   "cod": "65852",
   "desc": "LUMINARIA TIPO TORTUGA",
-  "veces": 234,
+  "veces": 235,
   "cat": [
    "led"
   ]
