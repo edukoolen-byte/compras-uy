@@ -39,7 +39,7 @@
  {
   "cod": "936",
   "desc": "RECOLECCION DE RESIDUOS",
-  "veces": 1908,
+  "veces": 1911,
   "cat": [
    "recoleccion"
   ]
@@ -631,6 +631,14 @@
   ]
  },
  {
+  "cod": "67297",
+  "desc": "LUMINARIA DE EMBUTIR CON EQUIPO AUTONOMO DE EMERGENCIA",
+  "veces": 22,
+  "cat": [
+   "led"
+  ]
+ },
+ {
   "cod": "935",
   "desc": "SERVICIO DE BARRIDO",
   "veces": 22,
@@ -657,14 +665,6 @@
  {
   "cod": "77984",
   "desc": "CLIP PARA PANEL LED",
-  "veces": 21,
-  "cat": [
-   "led"
-  ]
- },
- {
-  "cod": "67297",
-  "desc": "LUMINARIA DE EMBUTIR CON EQUIPO AUTONOMO DE EMERGENCIA",
   "veces": 21,
   "cat": [
    "led"
