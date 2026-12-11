@@ -23,7 +23,7 @@
  {
   "cod": "10499",
   "desc": "LAMPARA LED",
-  "veces": 3487,
+  "veces": 3489,
   "cat": [
    "led"
   ]
@@ -79,7 +79,7 @@
  {
   "cod": "67384",
   "desc": "REFLECTOR PARA LAMPARA LED",
-  "veces": 774,
+  "veces": 777,
   "cat": [
    "led"
   ]
@@ -272,7 +272,7 @@
  {
   "cod": "69893",
   "desc": "SERVICIO DE DESTRUCCION Y DISPOSICION FINAL DE EQUIPOS INFORMATICOS",
-  "veces": 100,
+  "veces": 101,
   "cat": [
    "tratamiento"
   ]
