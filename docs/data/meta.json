@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-15T15:55:56Z",
- "compras": 14717,
+ "actualizado": "2026-12-15T18:35:09Z",
+ "compras": 9372,
  "nota": "Todavía sin datos: corré la carga histórica.",
  "categorias": [
   {
@@ -40,7 +40,7 @@
   },
   {
    "id": "led",
-   "nombre": "Luminarias y lámparas (LED y otras)",
+   "nombre": "Luminarias y proyectores exteriores",
    "grupo": "alumbrado"
   },
   {
@@ -97,5 +97,67 @@
   "USD": 40.2,
   "UYI": 6.72,
   "EUR": 46.5
+ },
+ "cotizaciones_anuales": {
+  "2017": {
+   "UYU": 1,
+   "USD": 28.681,
+   "UYI": 3.6279,
+   "EUR": 32.412
+  },
+  "2018": {
+   "UYU": 1,
+   "USD": 30.75,
+   "UYI": 3.8967,
+   "EUR": 36.337
+  },
+  "2019": {
+   "UYU": 1,
+   "USD": 35.288,
+   "UYI": 4.201,
+   "EUR": 39.501
+  },
+  "2020": {
+   "UYU": 1,
+   "USD": 42.056,
+   "UYI": 4.6053,
+   "EUR": 47.986
+  },
+  "2021": {
+   "UYU": 1,
+   "USD": 43.574,
+   "UYI": 4.9714,
+   "EUR": 51.548
+  },
+  "2022": {
+   "UYU": 1,
+   "USD": 41.126,
+   "UYI": 5.4214,
+   "EUR": 43.322
+  },
+  "2023": {
+   "UYU": 1,
+   "USD": 38.82,
+   "UYI": 5.7627,
+   "EUR": 41.992
+  },
+  "2024": {
+   "UYU": 1,
+   "USD": 40.228,
+   "UYI": 6.0395,
+   "EUR": 43.527
+  },
+  "2025": {
+   "UYU": 1,
+   "USD": 41.052,
+   "UYI": 6.3329,
+   "EUR": 46.413
+  },
+  "2026": {
+   "UYU": 1,
+   "USD": 40.2,
+   "UYI": 6.5825,
+   "EUR": 46.632
+  }
  }
 }
