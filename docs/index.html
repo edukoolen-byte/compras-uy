@@ -91,6 +91,14 @@ a{color:var(--acc)}
     <input type="search" id="fTexto" placeholder="Buscar: organismo, objeto, ítem, proveedor…">
     <select id="fRubro"><option value="">Todos los rubros</option></select>
     <label class="chk"><input type="checkbox" id="fInt"> Solo intendencias</label>
+    <select id="fMonto" title="Monto adjudicado convertido a dólares">
+      <option value="">Cualquier monto</option>
+      <option value="10000">Más de USD 10.000</option>
+      <option value="100000">Más de USD 100.000</option>
+      <option value="500000">Más de USD 500.000</option>
+      <option value="1000000">Más de USD 1.000.000</option>
+      <option value="10000000">Más de USD 10.000.000</option>
+    </select>
     <input type="search" id="fEmp" list="lEmp" placeholder="Empresa: nombre o RUT" autocomplete="off"><datalist id="lEmp"></datalist>
     <select id="fOrg"><option value="">Todos los organismos</option></select>
     <select id="fAnio"><option value="">Todos los años</option></select>
@@ -152,6 +160,10 @@ Promise.all([
   COMPRAS = c; META = m;
   (m.categorias||[]).forEach(x => { CATS[x.id] = x.nombre; GRUPO_DE[x.id] = x.grupo; });
   for (const x of COMPRAS) for (const a of x.adjudicaciones){ a._n = norm(a.proveedor); a._r = rutDig(a.proveedor_id); }
+  const COT = Object.keys(m.cotizaciones_uyu || {}).length ? m.cotizaciones_uyu : {UYU:1, USD:40.2, UYI:6.72, EUR:46.5};
+  for (const x of COMPRAS){ let u = 0, hay = false;
+    for (const a of x.adjudicaciones) for (const it of a.items) if (it.total != null && COT[it.moneda||"UYU"] && COT.USD){ u += it.total * COT[it.moneda||"UYU"] / COT.USD; hay = true; }
+    x._usd = hay ? u : null; }
   for (const x of COMPRAS) x._txt = norm([x.id, x.organismo, x.titulo, x.descripcion, x.tipo,
     ...x.items.map(i => i.desc), ...x.adjudicaciones.map(a => a.proveedor)].join(" "));
   $("#sub").textContent = `${fNum(COMPRAS.length)} compras · residuos, alumbrado LED, telegestión y medidores · actualizado ${fFH(m.actualizado)} · fuente: ARCE (datos abiertos OCDS)`;
@@ -175,8 +187,8 @@ function armarFiltros(){
   $("#lEmp").innerHTML = Object.values(emp).sort((a,b) => b.n - a.n).map(e => {
     const nom = Object.entries(e.nombres).sort((a,b) => b[1]-a[1])[0][0];
     return `<option value="${esc(nom)}${e.rut ? " · RUT " + e.rut : ""}">${e.n} adjudicaciones</option>`; }).join("");
-  ["#fTexto","#fRubro","#fOrg","#fAnio","#fInt","#fEmp"].forEach(s => $(s).addEventListener("input", render));
-  try { const f = JSON.parse(localStorage.getItem("filtros") || "{}"); if (f.r && $("#fRubro").querySelector(`option[value="${f.r}"]`)) $("#fRubro").value = f.r; $("#fInt").checked = !!f.i; } catch(e){}
+  ["#fTexto","#fRubro","#fOrg","#fAnio","#fInt","#fEmp","#fMonto"].forEach(s => $(s).addEventListener("input", render));
+  try { const f = JSON.parse(localStorage.getItem("filtros") || "{}"); if (f.r && $("#fRubro").querySelector(`option[value="${f.r}"]`)) $("#fRubro").value = f.r; $("#fInt").checked = !!f.i; if (f.m) $("#fMonto").value = f.m; } catch(e){}
   $("#bCsv").onclick = descargarCsv;
 }
 function armarTabs(){
@@ -186,11 +198,12 @@ function armarTabs(){
 }
 function filtradas(){
   const q = norm($("#fTexto").value).split(" ").filter(Boolean), r = $("#fRubro").value, o = $("#fOrg").value, a = $("#fAnio").value, soloInt = $("#fInt").checked;
-  try { localStorage.setItem("filtros", JSON.stringify({r, i:soloInt})); } catch(e){}
+  const mon = +$("#fMonto").value || 0, aplicaMonto = mon && tab !== "abiertos";
+  try { localStorage.setItem("filtros", JSON.stringify({r, i:soloInt, m:$("#fMonto").value})); } catch(e){}
   const em = matchEmpresa();
   const okRubro = c => !r || (r.startsWith("g:") ? c.categorias.some(k => GRUPO_DE[k] === r.slice(2)) : c.categorias.includes(r));
   return COMPRAS.filter(c => okRubro(c) && (!soloInt || /^intendencia\b/i.test(c.organismo)) && (!o || c.organismo === o) && (!a || anio(c.publicado) === a)
-    && q.every(w => c._txt.includes(w)) && (!em || c.adjudicaciones.some(em)));
+    && q.every(w => c._txt.includes(w)) && (!em || c.adjudicaciones.some(em)) && (!aplicaMonto || (c._usd != null && c._usd > mon)));
 }
 
 // ---------- filtro por empresa (nombre o RUT)
@@ -272,7 +285,7 @@ function render(){
   $("#filtros").style.display = "";
   if (tab === "abiertos"){
     const d = C.filter(c => estado(c)[1] === "abierto");
-    v.innerHTML = tabla([
+    v.innerHTML = (+$("#fMonto").value ? `<div class="emp peq">El filtro de monto no se aplica a los llamados abiertos: ARCE no publica el presupuesto, solo el monto adjudicado.</div>` : "") + tabla([
       {k:"apertura", t:"Apertura", h:c => { const dd = Math.ceil((new Date(c.apertura)-ahora)/864e5);
         return `${fFH(c.apertura)}<br><span class="dias ${dd<=5?"pronto":""}">${dd} día${dd===1?"":"s"}</span>`; }},
       ...colCompra,
@@ -285,6 +298,7 @@ function render(){
       ...colCompra,
       {k:"estado", t:"Estado", v:c => estado(c)[0], h:c => `<span class="est ${estado(c)[1]}">${estado(c)[0]}</span>${tab==="mio"?`<div class="peq">Mío: ${esc(MIO[c.id].e)}</div>`:""}`},
       {k:"monto", t:"Adjudicado", cls:"num", v:c => Object.values(totales(c))[0], h:c => Object.entries(totales(c)).map(([m,x]) => fMon(m,x)).join("<br>")},
+      {k:"_usd", t:"USD aprox.", cls:"num", h:c => c._usd != null ? fNum(c._usd) : "–"},
     ], d, ["publicado", -1]);
     if (tab === "mio" && !d.length) v.innerHTML = `<div class="tarjeta"><div class="vacio">Todavía no marcaste compras. Abrí cualquier compra y elegí un estado en “Mi seguimiento”.<br><span class="peq">Se guarda en este navegador.</span></div></div>`;
     conectar(detalle);
