@@ -23,7 +23,7 @@
  {
   "cod": "10499",
   "desc": "LAMPARA LED",
-  "veces": 3489,
+  "veces": 3491,
   "cat": [
    "led"
   ]
@@ -31,7 +31,7 @@
  {
   "cod": "67301",
   "desc": "TUBO DE LUZ LED",
-  "veces": 3037,
+  "veces": 3038,
   "cat": [
    "led"
   ]
@@ -79,7 +79,7 @@
  {
   "cod": "67384",
   "desc": "REFLECTOR PARA LAMPARA LED",
-  "veces": 777,
+  "veces": 778,
   "cat": [
    "led"
   ]
@@ -168,7 +168,7 @@
  {
   "cod": "77738",
   "desc": "GESTION DE RESIDUOS SOLIDOS INDUSTRIALES Y ASIMILABLES",
-  "veces": 246,
+  "veces": 247,
   "cat": [
    "otros"
   ]
@@ -264,7 +264,7 @@
  {
   "cod": "69894",
   "desc": "SERVICIO DE DESTRUCCION Y DISPOSICION FINAL DE EQUIPOS ELECTRONICOS",
-  "veces": 103,
+  "veces": 104,
   "cat": [
    "tratamiento"
   ]
