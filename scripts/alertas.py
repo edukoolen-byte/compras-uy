@@ -41,7 +41,7 @@ def _cuerpo(tag, c):
                     totales[it.get("moneda") or "?"] = totales.get(it.get("moneda") or "?", 0) + it["total"]
             tot = ", ".join(f"{m} {v:,.0f}" for m, v in totales.items()) or "monto no informado"
             lineas.append(f"- {a['proveedor']}: {tot}")
-        usd = cm.total_usd(c, _CFG.get("alertas", {}).get("cotizaciones_uyu", {}))
+        usd = cm.total_usd(c, _CFG.get("alertas", {}))
         if usd is not None:
             lineas.append(f"**Total aprox. en USD:** {usd:,.0f}")
     lineas += ["", f"[Ver en ARCE]({c['url']})"]
@@ -56,7 +56,7 @@ def _califica(tag, c, cfg):
     if not minimo:
         return True
     if tag == "award":
-        usd = cm.total_usd(c, cfg.get("cotizaciones_uyu", {}))
+        usd = cm.total_usd(c, cfg)
         return usd is not None and usd >= minimo
     # llamados y cancelaciones: ARCE no publica presupuesto, se usa el tipo de procedimiento
     return (c.get("tipo") or "") in set(cfg.get("procedimientos_llamado", []))

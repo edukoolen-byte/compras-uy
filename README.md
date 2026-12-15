@@ -3,7 +3,7 @@
 Sigue automáticamente las compras del Estado uruguayo publicadas por ARCE en cuatro rubros:
 
 1. **Residuos:** contenedores, camiones y equipos, recolección y barrido, transferencia, tratamiento y disposición final, residuos especiales.
-2. **Luminarias LED / alumbrado público.**
+2. **Luminarias LED / alumbrado público:** alumbrado público, luminarias y proyectores exteriores. No incluye lámparas ni tubos de interior.
 3. **Telegestión / medición inteligente:** telegestión de alumbrado, telemedida, lectura remota, AMI. No incluye SCADA.
 4. **Medidores** de agua, electricidad y gas.
 
@@ -78,6 +78,34 @@ Entrá a <https://github.com>, tocá **Sign up** y creá la cuenta con tu mail. 
 - El botón **Descargar Excel (CSV)** baja exactamente lo que estás viendo.
 - **Mi seguimiento** y las notas se guardan en el navegador donde las cargás. No se comparten entre la PC y el celular.
 
+## Estadísticas
+
+La pestaña **Estadísticas** muestra gráficos que respetan todos los filtros de arriba (rubro, intendencias, monto, empresa, organismo, año):
+
+- **Evolución anual** de montos o cantidad de compras, por rubro.
+- **Montos por rubro específico.**
+- **Principales compras** (elegí el año en el filtro de arriba). Tocá una barra para ver el detalle.
+- **Principales proveedores** y **cruce proveedores × rubros** (mapa de calor).
+- **Gasto por intendencia**, **ganadores según organismo** y **líder de cada intendencia**.
+- **Tipo de procedimiento** y **estacionalidad** (mes del año).
+- **Precios unitarios en el tiempo:** escribí un ítem (por ejemplo "contenedor 3200") y aparece la nube de precios con la mediana anual.
+- **Vencimientos de contratos de servicios de residuos** (recolección, transferencia, tratamiento/disposición final), con adjudicatario, monto mensual y tiempo restante.
+
+Los montos se pasan a dólares con el **promedio anual del año de cada adjudicación** (BCU para el dólar, INE para la UI, FRED para el euro). La tabla está en `config/rubros.json` → `cotizaciones_anuales`. 2026 es provisorio: actualizalo al cerrar el año.
+
+### Vencimientos y carga manual
+
+ARCE no publica la fecha de fin de los contratos. El plazo se calcula de dos formas:
+
+- cuando el ítem viene en unidad **"mensual"**: inicio = adjudicación, fin = inicio + cantidad de meses, monto mensual = precio unitario;
+- cuando el texto del llamado dice el plazo, por ejemplo "24 meses" o "dos años".
+
+Para corregir o completar un dato, tocá **Editar / Completar**, o **+ Agregar contrato** si el contrato no está en ARCE. Se abre GitHub con los datos ya cargados y solo tenés que tocar **Create**. El dato se ve enseguida en ese navegador y, en la próxima actualización (máximo 2 horas), queda guardado en `docs/data/contratos_manual.json`, visible en cualquier dispositivo. El issue se cierra solo.
+
+### Montos corregidos
+
+Si un monto es inverosímil (más de USD 100 millones en un ítem, típicamente porque se cargó el total del lote como precio unitario), se toma el precio como total y se marca **"corregido"** en el detalle de la compra. El tope se cambia en `monto_maximo_creible_usd`.
+
 ## Alertas por mail
 
 Cada novedad del rubro crea un "issue" en el repositorio y GitHub te manda un mail automáticamente. Se ven todas en la pestaña **Issues**; cerralas cuando ya las viste.
@@ -114,6 +142,7 @@ config/rubros.json      reglas de clasificación y alertas
 scripts/ingesta.py      actualización periódica (RSS de ARCE)
 scripts/historico.py    carga histórica (ZIP anuales + RSS mensual)
 scripts/alertas.py      issues/mails
+scripts/contratos.py    contratos cargados a mano (issues [contrato])
 docs/index.html         la página web
 docs/data/              datos publicados (compras.json, meta.json, codigos.json)
 .github/workflows/      tareas programadas de GitHub

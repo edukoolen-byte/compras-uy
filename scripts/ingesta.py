@@ -7,6 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as cm  # noqa: E402
 import alertas  # noqa: E402
+import contratos  # noqa: E402
 
 PRINCIPALES = ("llamado-", "adjudicacion-")
 
@@ -14,6 +15,10 @@ PRINCIPALES = ("llamado-", "adjudicacion-")
 def main():
     clasif = cm.Clasificador()
     base = cm.cargar_base()
+    antes = len(base)
+    cm.reclasificar(base, clasif)  # aplica cambios en config/rubros.json a toda la base
+    if len(base) != antes:
+        print(f"Reclasificación: {antes} -> {len(base)} compras")
     estado = cm.cargar_json(cm.ARCHIVO_ESTADO, {"vistos": []})
     vistos = set(estado["vistos"])
 
@@ -44,6 +49,10 @@ def main():
     print(f"Base: {len(base)} compras. Eventos relevantes: {len(eventos_alerta)}")
 
     alertas.enviar(eventos_alerta, clasif.config.get("alertas", {}))
+    try:
+        contratos.main()
+    except Exception as e:  # noqa: BLE001
+        print(f"Contratos manuales: error {e}")
 
 
 def _procesar(lista, base, clasif, eventos_alerta, fallidos):

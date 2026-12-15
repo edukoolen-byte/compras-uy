@@ -89,22 +89,40 @@ class Clasificador:
                 "exc": [re.compile(p) for p in c.get("excluir", [])],
                 "codigos": {str(x) for x in c.get("codigos", [])},
                 "residual": c.get("solo_si_no_hay_otra", False),
+                "org": None,
             })
+            po = c.get("por_organismo")
+            if po:
+                self.cats[-1]["org"] = {
+                    "re": re.compile(po["organismo"]),
+                    "inc": [re.compile(x) for x in po.get("incluir", [])],
+                    "exc": [re.compile(x) for x in po.get("excluir", [])],
+                }
 
-    def texto(self, texto, codigo=None):
-        """Categorías que aplican a un texto (y opcionalmente un código)."""
+    def texto(self, texto, codigo=None, organismo=""):
+        """Categorías que aplican a un texto (y opcionalmente un código y organismo)."""
         n = normalizar(texto)
+        org = normalizar(organismo)
         encontradas = []
         for c in self.cats:
             if c["residual"]:
                 continue
-            if self._aplica(c, n, codigo):
+            if self._aplica(c, n, codigo) or self._aplica_org(c, n, org):
                 encontradas.append(c["id"])
         if not encontradas:
             for c in self.cats:
                 if c["residual"] and self._aplica(c, n, codigo):
                     encontradas.append(c["id"])
         return encontradas
+
+    @staticmethod
+    def _aplica_org(c, n, org):
+        o = c.get("org")
+        if not o or not org or not o["re"].search(org):
+            return False
+        if any(p.search(n) for p in o["exc"]):
+            return False
+        return any(p.search(n) for p in o["inc"])
 
     @staticmethod
     def _aplica(c, n, codigo):
@@ -117,14 +135,15 @@ class Clasificador:
     def compra(self, c):
         """Clasifica una compra completa. Marca cada ítem y devuelve categorías."""
         cats = set()
+        org = c.get("organismo", "")
         for it in c.get("items", []):
-            it["cat"] = self.texto(it.get("desc", ""), it.get("cod"))
+            it["cat"] = self.texto(it.get("desc", ""), it.get("cod"), org)
             cats.update(it["cat"])
         for a in c.get("adjudicaciones", []):
             for it in a.get("items", []):
-                it["cat"] = self.texto(it.get("desc", ""), it.get("cod"))
+                it["cat"] = self.texto(it.get("desc", ""), it.get("cod"), org)
                 cats.update(it["cat"])
-        cats.update(self.texto(c.get("descripcion", "")))
+        cats.update(self.texto(c.get("descripcion", ""), None, org))
         # "otros" solo si no hay otra categoría más específica
         if len(cats) > 1:
             cats.discard("otros")
@@ -260,6 +279,9 @@ def cargar_base():
 
 
 def guardar_base(base, clasif, nota=""):
+    corregidos = corregir_montos(base, clasif.config.get("alertas", {}))
+    if corregidos:
+        print(f"Montos corregidos por inverosímiles: {corregidos}")
     lista = sorted(base.values(), key=lambda c: c.get("publicado") or "", reverse=True)
     guardar_json(ARCHIVO_COMPRAS, lista, compacto=True)
     # resumen de códigos de catálogo encontrados, para afinar reglas
@@ -282,26 +304,69 @@ def guardar_base(base, clasif, nota=""):
         "categorias": [{"id": c["id"], "nombre": c["nombre"], "grupo": c.get("grupo", "")}
                        for c in clasif.config["categorias"]],
         "cotizaciones_uyu": clasif.config.get("alertas", {}).get("cotizaciones_uyu", {}),
+        "cotizaciones_anuales": clasif.config.get("alertas", {}).get("cotizaciones_anuales", {}),
     })
     if nota:
         meta["nota"] = nota
     guardar_json(ARCHIVO_META, meta)
 
 
-def total_usd(c, cotizaciones):
-    """Monto adjudicado total de la compra, convertido a USD (None si no hay montos)."""
-    usd = cotizaciones.get("USD")
+def tasa(moneda, fecha, cfg_alertas):
+    """Pesos por unidad de 'moneda' en el año de 'fecha' (promedio anual), o la cotización actual."""
+    anuales = cfg_alertas.get("cotizaciones_anuales", {})
+    actual = cfg_alertas.get("cotizaciones_uyu", {})
+    tabla = anuales.get((fecha or "")[:4]) or actual
+    return tabla.get(moneda or "UYU", actual.get(moneda or "UYU")), tabla.get("USD", actual.get("USD"))
+
+
+def item_usd(it, fecha, cfg_alertas, campo="total"):
+    if it.get(campo) is None:
+        return None
+    t, usd = tasa(it.get("moneda"), fecha, cfg_alertas)
+    if not t or not usd:
+        return None
+    return it[campo] * t / usd
+
+
+def total_usd(c, cfg_alertas):
+    """Monto adjudicado total de la compra en USD (tipo de cambio del año de cada adjudicación)."""
+    if "cotizaciones_uyu" not in cfg_alertas and "USD" in cfg_alertas:  # compatibilidad: dict de cotizaciones
+        cfg_alertas = {"cotizaciones_uyu": cfg_alertas}
     total, hay = 0.0, False
     for a in c.get("adjudicaciones", []):
         for it in a.get("items", []):
-            if it.get("total") is None:
-                continue
-            tasa = cotizaciones.get(it.get("moneda") or "UYU")
-            if tasa is None or not usd:
-                continue
-            total += it["total"] * tasa / usd
-            hay = True
+            u = item_usd(it, a.get("fecha"), cfg_alertas)
+            if u is not None:
+                total += u
+                hay = True
     return round(total, 2) if hay else None
+
+
+def corregir_montos(base, cfg_alertas):
+    """Detecta montos imposibles (errores de carga en ARCE). Si el precio unitario es creíble como
+    total del lote, lo usa como total; si no, deja el monto afuera. Marca el ítem con 'corregido'."""
+    tope = float(cfg_alertas.get("monto_maximo_creible_usd") or 0)
+    if not tope:
+        return 0
+    n = 0
+    for c in base.values():
+        for a in c.get("adjudicaciones", []):
+            for it in a.get("items", []):
+                if it.get("corregido"):
+                    continue
+                u = item_usd(it, a.get("fecha"), cfg_alertas)
+                if u is None or u <= tope:
+                    continue
+                it["total_original"] = it["total"]
+                pu = item_usd(it, a.get("fecha"), cfg_alertas, "precio")
+                if pu is not None and pu <= tope and (it.get("cant") or 1) > 1:
+                    it["total"] = it["precio"]
+                    it["corregido"] = "precio tomado como total del lote"
+                else:
+                    it["total"] = None
+                    it["corregido"] = "monto excluido por inverosímil"
+                n += 1
+    return n
 
 
 def reclasificar(base, clasif):

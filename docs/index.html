@@ -30,6 +30,8 @@ main{max-width:1400px;margin:auto;padding:16px 24px 60px}
 .filtros input,.filtros select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .filtros input[type=search]{min-width:260px;flex:1;max-width:420px}
 .filtros #fEmp{min-width:240px;max-width:340px}
+.filtros select{max-width:100%;min-width:0;text-overflow:ellipsis}
+@media (max-width:700px){#fOrg{flex:1 1 100%;width:100%}}
 .emp{background:var(--panel);border:1px solid var(--acc);border-radius:12px;padding:14px 16px;margin-bottom:14px}
 .emp h2{font-size:17px;margin:0 0 2px}
 .emp .fila{display:flex;flex-wrap:wrap;gap:18px;margin-top:10px}
@@ -78,6 +80,32 @@ dt{color:var(--muted)} dd{margin:0}
 a{color:var(--acc)}
 .links a{display:inline-block;margin:0 12px 6px 0}
 @media (max-width:700px){header,main{padding-left:16px;padding-right:16px} .filtros input[type=search]{min-width:0;max-width:none;flex:1 1 100%} .filtros select{flex:1 1 45%} .desc{max-width:none} .ocm{display:none}}
+
+/* estadísticas */
+.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+.card.ancho{grid-column:1/-1}
+.card-h{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}
+.card-h h3{font-size:15px;margin:0;margin-right:auto}
+.card-h select,.card-h input{font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);max-width:100%}
+.card-h input{min-width:280px}
+.cv{position:relative;width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:12.5px;border:0;background:var(--panel);color:var(--muted);padding:5px 10px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--acc-soft);color:var(--acc);font-weight:600}
+.heatw,.scrollt{overflow:auto;max-height:620px}
+table.heat{border-collapse:separate;border-spacing:2px;font-size:12px}
+table.heat th{position:sticky;top:0;background:var(--panel);vertical-align:bottom;height:120px;padding:4px;cursor:default}
+table.heat th span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-weight:500}
+table.heat td{padding:6px 6px;border-radius:4px;border:0;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.heat td.pn{text-align:left;font-weight:600;white-space:nowrap}
+table.heat tbody tr{cursor:pointer}
+.formc label{display:block;margin:10px 0;color:var(--muted);font-size:12.5px}
+.formc input,.formc select{display:block;width:100%;margin-top:4px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.formc .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn.prim{background:var(--acc);color:#fff;border-color:var(--acc)}
+@media (max-width:700px){.card-h input{min-width:0;width:100%}}
 </style>
 </head>
 <body>
@@ -111,12 +139,15 @@ a{color:var(--acc)}
 <aside id="panel"></aside>
 
 <script>
+let ANU = {}, ACT = {UYU:1, USD:40.2, UYI:6.72, EUR:46.5};
+function tasaUSD(mon, fecha){ const t = ANU[(fecha || "").slice(0, 4)] || ACT; const r = t[mon || "UYU"] ?? ACT[mon || "UYU"], u = t.USD || ACT.USD; return r && u ? r / u : null; }
 const TABS = [
   {id:"abiertos", t:"Llamados abiertos"},
   {id:"todas", t:"Todas las compras"},
   {id:"adj", t:"Adjudicaciones y precios"},
   {id:"prov", t:"Proveedores"},
   {id:"org", t:"Organismos"},
+  {id:"stats", t:"Estadísticas"},
   {id:"mio", t:"Mi seguimiento"},
 ];
 const ESTADOS_MIOS = ["", "Para analizar", "Cotizando", "Presentada", "Ganada", "Perdida", "Descartada"];
@@ -160,9 +191,12 @@ Promise.all([
   COMPRAS = c; META = m;
   (m.categorias||[]).forEach(x => { CATS[x.id] = x.nombre; GRUPO_DE[x.id] = x.grupo; });
   for (const x of COMPRAS) for (const a of x.adjudicaciones){ a._n = norm(a.proveedor); a._r = rutDig(a.proveedor_id); }
-  const COT = Object.keys(m.cotizaciones_uyu || {}).length ? m.cotizaciones_uyu : {UYU:1, USD:40.2, UYI:6.72, EUR:46.5};
+  ANU = m.cotizaciones_anuales || {}; if (Object.keys(m.cotizaciones_uyu || {}).length) ACT = m.cotizaciones_uyu;
   for (const x of COMPRAS){ let u = 0, hay = false;
-    for (const a of x.adjudicaciones) for (const it of a.items) if (it.total != null && COT[it.moneda||"UYU"] && COT.USD){ u += it.total * COT[it.moneda||"UYU"] / COT.USD; hay = true; }
+    for (const a of x.adjudicaciones){ a._usd = null;
+      for (const it of a.items){ const f = tasaUSD(it.moneda, a.fecha || x.publicado);
+        it._usd = it.total != null && f ? it.total * f : null; it._pusd = it.precio != null && f ? it.precio * f : null;
+        if (it._usd != null){ u += it._usd; a._usd = (a._usd || 0) + it._usd; hay = true; } } }
     x._usd = hay ? u : null; }
   for (const x of COMPRAS) x._txt = norm([x.id, x.organismo, x.titulo, x.descripcion, x.tipo,
     ...x.items.map(i => i.desc), ...x.adjudicaciones.map(a => a.proveedor)].join(" "));
@@ -283,6 +317,8 @@ const colCompra = [
 function render(){
   const v = $("#vista"), C = filtradas();
   $("#filtros").style.display = "";
+  $("#bCsv").style.display = tab === "stats" ? "none" : "";
+  if (tab === "stats"){ renderStats(C); return; }
   if (tab === "abiertos"){
     const d = C.filter(c => estado(c)[1] === "abierto");
     v.innerHTML = (+$("#fMonto").value ? `<div class="emp peq">El filtro de monto no se aplica a los llamados abiertos: ARCE no publica el presupuesto, solo el monto adjudicado.</div>` : "") + tabla([
@@ -374,7 +410,7 @@ function detalle(c){
     ${c.items.length ? `<table><tbody>${c.items.map(i => `<tr><td>${esc(i.desc)}<div class="peq">cód. ${esc(i.cod)}</div></td><td class="num">${fNum(i.cant,2).replace(/,00$/,"")} ${esc(i.unidad||"")}</td></tr>`).join("")}</tbody></table>` : `<div class="peq">Sin ítems publicados (puede ser una compra sin llamado).</div>`}
     <h3>Adjudicaciones</h3>
     ${c.adjudicaciones.length ? c.adjudicaciones.map(a => `<div style="margin-bottom:12px"><b class="lnk" title="Ver todas sus adjudicaciones" onclick='verEmpresa(${JSON.stringify(a.proveedor).replace(/'/g,"&#39;")}, "${esc(a._r||"")}")'>${esc(a.proveedor)}</b> <span class="peq">${fFecha(a.fecha)} · RUT/ID ${esc(a.proveedor_id)}</span>
-      <table><tbody>${a.items.map(i => `<tr><td>${esc(i.desc)}</td><td class="num">${fNum(i.cant,2).replace(/,00$/,"")}</td><td class="num">${fMon(i.moneda,i.precio)}</td><td class="num"><b>${fMon(i.moneda,i.total)}</b></td></tr>`).join("")}</tbody></table></div>`).join("") : `<div class="peq">Todavía no hay adjudicación publicada.</div>`}
+      <table><tbody>${a.items.map(i => `<tr><td>${esc(i.desc)}</td><td class="num">${fNum(i.cant,2).replace(/,00$/,"")}</td><td class="num">${fMon(i.moneda,i.precio)}</td><td class="num"><b>${fMon(i.moneda,i.total)}</b>${i.corregido ? `<div class="peq" title="ARCE publicó ${fMon(i.moneda, i.total_original)}">corregido: ${esc(i.corregido)}</div>` : ""}</td></tr>`).join("")}</tbody></table></div>`).join("") : `<div class="peq">Todavía no hay adjudicación publicada.</div>`}
     <h3>Historial</h3>
     <div class="linea">${c.eventos.map(ev => `<div>${fFH(ev.fecha)} — ${TIP[ev.tipo]||esc(ev.tipo)} <a class="peq" href="http://www.comprasestatales.gub.uy/ocds/release/${esc(ev.release)}" target="_blank" rel="noopener">datos</a></div>`).join("")}</div>`;
   document.body.classList.add("det");
@@ -400,6 +436,424 @@ function descargarCsv(){
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
   a.download = `compras-${tab}-${new Date().toISOString().slice(0,10)}.csv`; a.click();
 }
+</script>
+<script>
+// ===================== ESTADÍSTICAS =====================
+let CHART_PROM = null, MANUAL = null;
+const CH = {};
+const PAL_G = {residuos:"#1f6f50", alumbrado:"#d29a1e", telegestion:"#2f6db5", medidores:"#8a4fb0"};
+const PAL = ["#1f6f50","#d29a1e","#2f6db5","#8a4fb0","#c0503a","#3a9a9a","#7a8a2e","#b5487a","#5b6bd0","#9a6b3a","#6b6b6b","#2fa36b","#e07b39","#6d4c9f","#a0a03a"];
+const SERV = new Set(["recoleccion", "transferencia", "tratamiento"]);
+const ST = {evo:"usd", heat:"usd", org:"", precioQ:"contenedor", vAmbito:"int", vVer:"vigentes"};
+const DIA = 864e5, HOY = Date.now();
+
+function cargarChart(){
+  return CHART_PROM ||= new Promise((ok, mal) => {
+    const sc = document.createElement("script");
+    sc.src = "https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js";
+    sc.onload = ok; sc.onerror = () => { CHART_PROM = null; mal(new Error("No se pudo cargar la librería de gráficos (revisá la conexión).")); };
+    document.head.appendChild(sc);
+  });
+}
+function cargarManual(){
+  if (MANUAL) return Promise.resolve(MANUAL);
+  return fetch("data/contratos_manual.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : []).catch(() => [])
+    .then(l => { MANUAL = {}; for (const x of l) MANUAL[x.clave] = x; return MANUAL; });
+}
+const cssv = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fUSD = v => v == null || isNaN(v) ? "–" : Math.abs(v) >= 1e6 ? `USD ${fNum(v / 1e6, 1)} M` : Math.abs(v) >= 1e3 ? `USD ${fNum(v / 1e3)} mil` : `USD ${fNum(v)}`;
+const corto = (t, n = 46) => { t = String(t || ""); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
+const grupoDe = k => GRUPO_DE[k] || "";
+const nomGrupo = g => ((META.grupos || []).find(x => x.id === g) || {}).nombre || g || "Sin rubro";
+const sinInt = o => String(o || "").replace(/^Intendencia de /, "");
+
+function chart(id, cfg){
+  if (CH[id]) CH[id].destroy();
+  const el = document.getElementById(id); if (!el) return;
+  const ink = cssv("--ink"), muted = cssv("--muted"), line = cssv("--line");
+  Chart.defaults.color = muted; Chart.defaults.borderColor = line;
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  cfg.options = Object.assign({responsive:true, maintainAspectRatio:false, animation:{duration:250}}, cfg.options || {});
+  cfg.options.plugins = Object.assign({legend:{labels:{color:ink, boxWidth:12}}}, cfg.options.plugins || {});
+  CH[id] = new Chart(el, cfg);
+  return CH[id];
+}
+
+// recorre adjudicaciones (respetando el filtro de empresa) e ítems con su monto en USD
+function recorrer(C, fn){
+  const em = matchEmpresa();
+  for (const c of C) for (const a of c.adjudicaciones){
+    if (em && !em(a)) continue;
+    for (const it of a.items) fn(c, a, it, it._usd, (it.cat && it.cat[0]) || c.categorias[0] || "");
+  }
+}
+const claveProv = a => a._r || a._n;
+
+function renderStats(C){
+  $("#cont").textContent = "";
+  const v = $("#vista");
+  v.innerHTML = `<div class="vacio">Cargando gráficos…</div>`;
+  Promise.all([cargarChart(), cargarManual()]).then(() => dibujarStats(C)).catch(e => { v.innerHTML = `<div class="tarjeta"><div class="vacio">${esc(e.message)}</div></div>`; });
+}
+
+function dibujarStats(C){
+  if (tab !== "stats") return;
+  const v = $("#vista");
+  // ---------- agregados
+  let tot = 0, nAdj = 0; const prov = {}, orgs = {}, anios = {}, sub = {}, meses = Array(12).fill(0);
+  const em = matchEmpresa();
+  for (const c of C) for (const a of c.adjudicaciones){
+    if (em && !em(a)) continue;
+    nAdj++;
+    const k = claveProv(a); if (!k) continue;
+    const p = prov[k] ||= {nombre:a.proveedor, rut:a._r, usd:0, n:0, g:{}, sub:{}, orgs:new Set()};
+    p.n++; p.orgs.add(c.organismo);
+    const f = a.fecha || c.publicado; if (f) meses[+f.slice(5, 7) - 1]++;
+  }
+  recorrer(C, (c, a, it, usd, cat) => {
+    if (usd == null) return;
+    tot += usd;
+    const p = prov[claveProv(a)]; if (p){ p.usd += usd; p.g[grupoDe(cat)] = (p.g[grupoDe(cat)] || 0) + usd; p.sub[cat] = (p.sub[cat] || 0) + usd; }
+    const o = orgs[c.organismo] ||= {usd:0, g:{}, prov:{}}; o.usd += usd; o.g[grupoDe(cat)] = (o.g[grupoDe(cat)] || 0) + usd;
+    const kp = claveProv(a); if (kp) (o.prov[kp] ||= {nombre:a.proveedor, rut:a._r, usd:0}).usd += usd;
+    const y = (a.fecha || c.publicado || "").slice(0, 4); if (y){ const an = anios[y] ||= {g:{}, n:0, ng:{}}; an.g[grupoDe(cat)] = (an.g[grupoDe(cat)] || 0) + usd; }
+    const s = sub[cat] ||= {usd:0, n:new Set()}; s.usd += usd; s.n.add(c.id);
+  });
+  for (const c of C){ const y = (c.publicado || "").slice(0, 4); if (!y) continue; const an = anios[y] ||= {g:{}, n:0, ng:{}}; an.n++;
+    const g = grupoDe(c.categorias[0]); an.ng[g] = (an.ng[g] || 0) + 1; }
+  const provL = Object.values(prov).sort((a, b) => b.usd - a.usd);
+  const top5 = provL.slice(0, 5).reduce((s, p) => s + p.usd, 0);
+  const grupos = (META.grupos || []).map(g => g.id);
+
+  const kpi = [[fNum(C.length), "compras"], [fNum(nAdj), "adjudicaciones"], [fUSD(tot), "adjudicado (USD de cada año)"],
+    [fNum(provL.length), "proveedores"], [fNum(Object.keys(orgs).length), "organismos con montos"], [tot ? fNum(100 * top5 / tot) + "%" : "–", "del monto en los 5 mayores proveedores"]];
+
+  const orgsOpc = Object.entries(orgs).sort((a, b) => b[1].usd - a[1].usd).map(([o]) => o);
+  if (!ST.org || !orgs[ST.org]) ST.org = orgsOpc[0] || "";
+
+  v.innerHTML = `
+  <div class="kpis">${kpi.map(([a, b]) => `<div class="kpi"><div class="v">${a}</div><div class="l">${b}</div></div>`).join("")}</div>
+  <div class="peq" style="margin:-4px 0 12px">Todos los gráficos respetan los filtros de arriba (rubro, intendencias, monto, empresa, organismo, año). Montos convertidos a dólares con el promedio anual del año de cada adjudicación.</div>
+  <div class="st-grid">
+    <section class="card ancho"><div class="card-h"><h3>Evolución anual</h3>
+      <div class="seg" data-k="evo"><button data-v="usd">Montos USD</button><button data-v="n">Cantidad de compras</button></div></div>
+      <div class="cv" style="height:320px"><canvas id="cEvo"></canvas></div></section>
+
+    <section class="card"><div class="card-h"><h3>Montos por rubro específico</h3></div>
+      <div class="cv" style="height:${Math.max(220, Object.keys(sub).length * 30 + 40)}px"><canvas id="cSub"></canvas></div></section>
+
+    <section class="card"><div class="card-h"><h3>Principales compras${$("#fAnio").value ? " de " + $("#fAnio").value : ""}</h3><span class="peq">Elegí un año en el filtro de arriba · clic para ver el detalle</span></div>
+      <div class="cv" style="height:460px"><canvas id="cTop"></canvas></div></section>
+
+    <section class="card"><div class="card-h"><h3>Principales proveedores</h3><span class="peq">clic para ver todas sus adjudicaciones</span></div>
+      <div class="cv" style="height:460px"><canvas id="cProv"></canvas></div></section>
+
+    <section class="card"><div class="card-h"><h3>Gasto por intendencia</h3></div>
+      <div class="cv" style="height:460px"><canvas id="cInt"></canvas></div></section>
+
+    <section class="card ancho"><div class="card-h"><h3>Cruce proveedores × rubros</h3>
+      <div class="seg" data-k="heat"><button data-v="usd">Montos USD</button><button data-v="pct">% del proveedor</button></div></div>
+      <div id="heat" class="heatw"></div></section>
+
+    <section class="card"><div class="card-h"><h3>Principales ganadores según organismo</h3>
+      <select id="sOrg">${orgsOpc.map(o => `<option ${o === ST.org ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></div>
+      <div class="cv" style="height:380px"><canvas id="cOrg"></canvas></div></section>
+
+    <section class="card"><div class="card-h"><h3>Líder de cada intendencia</h3><span class="peq">proveedor con más monto adjudicado</span></div>
+      <div id="lideres" class="scrollt"></div></section>
+
+    <section class="card"><div class="card-h"><h3>Tipo de procedimiento</h3></div>
+      <div class="cv" style="height:300px"><canvas id="cProc"></canvas></div></section>
+
+    <section class="card"><div class="card-h"><h3>Estacionalidad de las adjudicaciones</h3><span class="peq">cantidad por mes del año</span></div>
+      <div class="cv" style="height:300px"><canvas id="cMes"></canvas></div></section>
+
+    <section class="card ancho"><div class="card-h"><h3>Precios unitarios en el tiempo</h3>
+      <input id="iPrecio" type="search" value="${esc(ST.precioQ)}" placeholder="Ítem: contenedor 3200, camion compactador, luminaria vial…"></div>
+      <div class="peq" id="precioRes"></div>
+      <div class="cv" style="height:340px"><canvas id="cPrecio"></canvas></div></section>
+
+    <section class="card ancho" id="venc"><div class="card-h"><h3>Vencimientos de contratos de servicios de residuos</h3>
+      <div class="seg" data-k="vAmbito"><button data-v="int">Intendencias</button><button data-v="todos">Todos los organismos</button></div>
+      <div class="seg" data-k="vVer"><button data-v="vigentes">Vigentes y recientes</button><button data-v="todos">Todos</button><button data-v="sin">Sin plazo</button></div>
+      <button class="btn" id="bNuevoC">+ Agregar contrato</button></div>
+      <div class="peq" id="vencNota"></div>
+      <div class="cv" id="vencCv"><canvas id="cVenc"></canvas></div>
+      <div id="vencTabla" class="scrollt" style="margin-top:12px"></div></section>
+  </div>`;
+
+  v.querySelectorAll(".seg").forEach(sg => {
+    sg.querySelectorAll("button").forEach(b => { b.classList.toggle("on", ST[sg.dataset.k] === b.dataset.v);
+      b.onclick = () => { ST[sg.dataset.k] = b.dataset.v; dibujarStats(filtradas()); }; });
+  });
+
+  // ---------- evolución anual
+  const ys = Object.keys(anios).sort();
+  chart("cEvo", {type:"bar", data:{labels:ys, datasets: ST.evo === "usd"
+      ? grupos.map(g => ({label:nomGrupo(g), data:ys.map(y => anios[y].g[g] || 0), backgroundColor:PAL_G[g], stack:"s"}))
+      : grupos.map(g => ({label:nomGrupo(g), data:ys.map(y => anios[y].ng[g] || 0), backgroundColor:PAL_G[g], stack:"s"}))},
+    options:{scales:{x:{stacked:true}, y:{stacked:true, ticks:{callback:x => ST.evo === "usd" ? fUSD(x) : fNum(x)}}},
+      plugins:{tooltip:{callbacks:{label:t => `${t.dataset.label}: ${ST.evo === "usd" ? fUSD(t.raw) : fNum(t.raw) + " compras"}`,
+        footer:it => ST.evo === "usd" ? "Total: " + fUSD(it.reduce((s, x) => s + x.raw, 0)) : "Total: " + fNum(it.reduce((s, x) => s + x.raw, 0))}}}}});
+
+  // ---------- montos por subrubro
+  const subL = Object.entries(sub).filter(([, x]) => x.usd > 0).sort((a, b) => b[1].usd - a[1].usd);
+  chart("cSub", {type:"bar", data:{labels:subL.map(([k]) => CATS[k] || k || "Sin rubro"),
+      datasets:[{label:"USD", data:subL.map(([, x]) => x.usd), backgroundColor:subL.map(([k]) => PAL_G[grupoDe(k)] || "#888")}]},
+    options:{indexAxis:"y", plugins:{legend:{display:false}, tooltip:{callbacks:{label:t => `${fUSD(t.raw)} · ${fNum(subL[t.dataIndex][1].n.size)} compras`}}},
+      scales:{x:{ticks:{callback:x => fUSD(x)}}}}});
+
+  // ---------- principales compras
+  const topC = [...C].filter(c => c._usd).map(c => ({c, usd: em ? c.adjudicaciones.filter(em).reduce((s, a) => s + (a._usd || 0), 0) : c._usd}))
+    .sort((a, b) => b.usd - a.usd).slice(0, 15);
+  chart("cTop", {type:"bar", data:{labels:topC.map(x => corto(`${sinInt(x.c.organismo).replace(/^Administración/, "Adm.")} · ${objeto(x.c)}`, 40)),
+      datasets:[{label:"USD", data:topC.map(x => x.usd), backgroundColor:topC.map(x => PAL_G[grupoDe(x.c.categorias[0])] || "#888")}]},
+    options:{indexAxis:"y", onClick:(e, el) => el.length && detalle(topC[el[0].index].c),
+      plugins:{legend:{display:false}, tooltip:{callbacks:{title:t => objeto(topC[t[0].dataIndex].c),
+        label:t => [fUSD(t.raw), topC[t.dataIndex].c.organismo, fFecha(topC[t.dataIndex].c.publicado),
+          ...[...new Set(topC[t.dataIndex].c.adjudicaciones.map(a => a.proveedor))].slice(0, 3)]}}},
+      scales:{x:{ticks:{callback:x => fUSD(x)}}, y:{ticks:{font:{size:11}}}}}});
+
+  // ---------- proveedores
+  const topP = provL.slice(0, 15);
+  chart("cProv", {type:"bar", data:{labels:topP.map(p => corto(p.nombre, 34)),
+      datasets:grupos.map(g => ({label:nomGrupo(g), data:topP.map(p => p.g[g] || 0), backgroundColor:PAL_G[g], stack:"s"}))},
+    options:{indexAxis:"y", onClick:(e, el) => el.length && verEmpresa(topP[el[0].index].nombre, topP[el[0].index].rut),
+      scales:{x:{stacked:true, ticks:{callback:x => fUSD(x)}}, y:{stacked:true, ticks:{font:{size:11}}}},
+      plugins:{tooltip:{callbacks:{title:t => topP[t[0].dataIndex].nombre, label:t => t.raw ? `${t.dataset.label}: ${fUSD(t.raw)}` : null,
+        footer:t => [`Total: ${fUSD(topP[t[0].dataIndex].usd)}`, `${topP[t[0].dataIndex].n} adjudicaciones · ${topP[t[0].dataIndex].orgs.size} organismos`]}}}}});
+
+  // ---------- gasto por intendencia
+  const ints = Object.entries(orgs).filter(([o]) => /^intendencia/i.test(o)).sort((a, b) => b[1].usd - a[1].usd);
+  chart("cInt", {type:"bar", data:{labels:ints.map(([o]) => sinInt(o)),
+      datasets:grupos.map(g => ({label:nomGrupo(g), data:ints.map(([, x]) => x.g[g] || 0), backgroundColor:PAL_G[g], stack:"s"}))},
+    options:{indexAxis:"y", onClick:(e, el) => { if (el.length){ ST.org = ints[el[0].index][0]; dibujarStats(filtradas()); setTimeout(() => $("#sOrg").scrollIntoView({block:"center"}), 50); } },
+      scales:{x:{stacked:true, ticks:{callback:x => fUSD(x)}}, y:{stacked:true}},
+      plugins:{tooltip:{callbacks:{label:t => t.raw ? `${t.dataset.label}: ${fUSD(t.raw)}` : null, footer:t => "Total: " + fUSD(ints[t[0].dataIndex][1].usd)}}}}});
+
+  // ---------- heatmap proveedores × rubros
+  const topH = provL.slice(0, 20);
+  const colsH = Object.keys(sub).filter(k => topH.some(p => p.sub[k])).sort((a, b) => sub[b].usd - sub[a].usd);
+  const maxH = Math.max(1, ...topH.flatMap(p => colsH.map(k => ST.heat === "usd" ? (p.sub[k] || 0) : (p.sub[k] || 0) / (p.usd || 1))));
+  $("#heat").innerHTML = topH.length ? `<table class="heat"><thead><tr><th>Proveedor</th>${colsH.map(k => `<th><span>${esc(CATS[k] || k || "Sin rubro")}</span></th>`).join("")}<th class="num">Total</th></tr></thead><tbody>
+    ${topH.map((p, i) => `<tr data-i="${i}"><td class="pn">${esc(corto(p.nombre, 38))}</td>${colsH.map(k => { const x = p.sub[k] || 0, val = ST.heat === "usd" ? x : x / (p.usd || 1);
+      const a = val / maxH; return `<td class="hc" style="background:${x ? `color-mix(in srgb, ${PAL_G[grupoDe(k)] || "#888"} ${Math.round(12 + 88 * Math.sqrt(a))}%, transparent)` : "transparent"};color:${a > .45 ? "#fff" : "inherit"}" title="${esc(p.nombre)} · ${esc(CATS[k] || k)}: ${fUSD(x)}">${x ? (ST.heat === "usd" ? fUSD(x).replace("USD ", "") : fNum(100 * val) + "%") : ""}</td>`; }).join("")}<td class="num"><b>${fUSD(p.usd)}</b></td></tr>`).join("")}
+    </tbody></table>` : `<div class="vacio">Sin datos con estos filtros.</div>`;
+  $("#heat").querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => verEmpresa(topH[+tr.dataset.i].nombre, topH[+tr.dataset.i].rut));
+
+  // ---------- ganadores por organismo
+  const dibOrg = () => {
+    const o = orgs[ST.org]; const l = o ? Object.values(o.prov).sort((a, b) => b.usd - a.usd).slice(0, 10) : [];
+    chart("cOrg", {type:"bar", data:{labels:l.map(p => corto(p.nombre, 32)), datasets:[{label:"USD", data:l.map(p => p.usd), backgroundColor:PAL.slice(0, l.length)}]},
+      options:{indexAxis:"y", onClick:(e, el) => el.length && verEmpresa(l[el[0].index].nombre, l[el[0].index].rut),
+        plugins:{legend:{display:false}, tooltip:{callbacks:{title:t => l[t[0].dataIndex].nombre, label:t => `${fUSD(t.raw)} · ${fNum(100 * t.raw / (o.usd || 1))}% del organismo`}}},
+        scales:{x:{ticks:{callback:x => fUSD(x)}}, y:{ticks:{font:{size:11}}}}}});
+  };
+  dibOrg();
+  $("#sOrg").onchange = e => { ST.org = e.target.value; dibOrg(); };
+
+  // ---------- líderes por intendencia
+  $("#lideres").innerHTML = ints.length ? `<table><thead><tr><th>Intendencia</th><th>Líder</th><th class="num">Participación</th><th>Segundo</th><th class="num">Total</th></tr></thead><tbody>
+    ${ints.map(([nom, x]) => { const l = Object.values(x.prov).sort((a, b) => b.usd - a.usd);
+      return `<tr data-o="${esc(nom)}"><td>${esc(sinInt(nom))}</td><td><b>${esc(corto(l[0] ? l[0].nombre : "–", 30))}</b></td><td class="num">${l[0] ? fNum(100 * l[0].usd / (x.usd || 1)) + "%" : "–"}</td><td class="peq">${esc(corto(l[1] ? l[1].nombre : "–", 26))}</td><td class="num">${fUSD(x.usd)}</td></tr>`; }).join("")}</tbody></table>`
+    : `<div class="vacio">Sin intendencias con estos filtros.</div>`;
+  $("#lideres").querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => { ST.org = tr.dataset.o; $("#sOrg").value = ST.org; dibOrg(); $("#sOrg").scrollIntoView({block:"center", behavior:"smooth"}); });
+
+  // ---------- procedimiento
+  const proc = {}; for (const c of C){ const t = c.tipo || "Sin llamado publicado"; proc[t] = (proc[t] || 0) + 1; }
+  const procL = Object.entries(proc).sort((a, b) => b[1] - a[1]);
+  const procT = procL.slice(0, 7); if (procL.length > 7) procT.push(["Otros", procL.slice(7).reduce((s, x) => s + x[1], 0)]);
+  chart("cProc", {type:"doughnut", data:{labels:procT.map(x => x[0]), datasets:[{data:procT.map(x => x[1]), backgroundColor:PAL, borderColor:cssv("--panel")}]},
+    options:{plugins:{legend:{position:"right"}, tooltip:{callbacks:{label:t => `${t.label}: ${fNum(t.raw)} (${fNum(100 * t.raw / C.length)}%)`}}}}});
+
+  // ---------- estacionalidad
+  chart("cMes", {type:"bar", data:{labels:["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Set","Oct","Nov","Dic"],
+      datasets:[{label:"Adjudicaciones", data:meses, backgroundColor:cssv("--acc")}]}, options:{plugins:{legend:{display:false}}}});
+
+  // ---------- precios unitarios
+  const dibPrecio = () => {
+    const ws = norm(ST.precioQ).split(" ").filter(Boolean); const pts = [];
+    if (ws.length) recorrer(C, (c, a, it) => {
+      if (it._pusd == null || !it._pusd || !ws.every(w => norm(it.desc).includes(w))) return;
+      const f = a.fecha || c.publicado; if (!f) return;
+      pts.push({x:new Date(f).getTime(), y:it._pusd, c, a, it});
+    });
+    const porAnio = {}; for (const p of pts){ const y = new Date(p.x).getFullYear(); (porAnio[y] ||= []).push(p.y); }
+    const med = Object.entries(porAnio).map(([y, l]) => { l.sort((a, b) => a - b); return {x:new Date(+y, 6, 1).getTime(), y:l[Math.floor(l.length / 2)]}; }).sort((a, b) => a.x - b.x);
+    $("#precioRes").textContent = ws.length ? `${fNum(pts.length)} ítems adjudicados con precio · línea: mediana anual · escala logarítmica` : "Escribí un ítem para ver la evolución de su precio unitario.";
+    chart("cPrecio", {type:"scatter", data:{datasets:[
+        {label:"Precio unitario", data:pts, backgroundColor:cssv("--acc") + "99", pointRadius:4, pointHoverRadius:6},
+        {label:"Mediana anual", data:med, type:"line", borderColor:cssv("--warn"), backgroundColor:cssv("--warn"), pointRadius:3, tension:.2}]},
+      options:{onClick:(e, el) => { const p = el.length && el[0].datasetIndex === 0 ? pts[el[0].index] : null; if (p) detalle(p.c); },
+        scales:{x:{type:"linear", ticks:{callback:x => new Date(x).getFullYear()}}, y:{type:"logarithmic", ticks:{callback:x => { const s = String(x); return /^1(0*)$/.test(s) ? fUSD(x) : ""; }}}},
+        plugins:{tooltip:{callbacks:{label:t => { const p = t.raw; if (!p.it) return `Mediana: ${fUSD(p.y)}`;
+          return [corto(p.it.desc, 60), `${fUSD(p.y)} × ${fNum(p.it.cant, 0)} ${p.it.unidad || ""}`, `${p.c.organismo} · ${fFecha(p.a.fecha)}`, p.a.proveedor]; }}}}}});
+  };
+  dibPrecio();
+  let tPrecio; $("#iPrecio").oninput = e => { clearTimeout(tPrecio); tPrecio = setTimeout(() => { ST.precioQ = e.target.value; dibPrecio(); }, 300); };
+
+  // ---------- vencimientos
+  dibujarVenc(C);
+}
+
+// ===================== CONTRATOS / VENCIMIENTOS =====================
+const NUMS = {un:1, uno:1, una:1, dos:2, tres:3, cuatro:4, cinco:5, seis:6, siete:7, ocho:8, nueve:9, diez:10, once:11, doce:12, dieciocho:18, veinticuatro:24, "treinta y seis":36};
+const aNum = s => NUMS[s] || parseInt(s, 10) || 0;
+function plazoTexto(t){
+  t = norm(t);
+  const pal = "(\\d{1,3}|un|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|dieciocho|veinticuatro|treinta y seis)";
+  let m = t.match(new RegExp(pal + "\\s*(?:\\(\\d+\\)\\s*)?mes(?:es)?\\b"));
+  if (m && aNum(m[1]) >= 2) return aNum(m[1]);
+  m = t.match(new RegExp(pal + "\\s*(?:\\(\\d+\\)\\s*)?anos?\\b"));
+  if (m && aNum(m[1]) >= 1 && aNum(m[1]) <= 15) return aNum(m[1]) * 12;
+  return 0;
+}
+const sumarMeses = (iso, n) => { const d = new Date(iso); const r = new Date(d); r.setMonth(r.getMonth() + Math.floor(n)); r.setDate(r.getDate() + Math.round((n % 1) * 30)); return r.getTime(); };
+function leerLocalC(){ try { return JSON.parse(localStorage.getItem("contratos_pend") || "{}"); } catch(e){ return {}; } }
+
+function calcularContratos(C){
+  const em = matchEmpresa(), local = leerLocalC(), lista = [], vistos = new Set();
+  for (const c of C){
+    if (!c.categorias.some(k => SERV.has(k))) continue;
+    if (["cancelled", "unsuccessful", "withdrawn"].includes(c.estado)) continue;
+    for (const a of c.adjudicaciones){
+      if (em && !em(a)) continue;
+      if (["cancelled", "unsuccessful"].includes(a.estado)) continue;
+      let its = a.items.filter(it => (it.cat || []).some(k => SERV.has(k))); if (!its.length) its = a.items;
+      const clave = `${c.id}|${a._r || a.proveedor}`; vistos.add(clave);
+      const r = {clave, c, a, organismo:c.organismo, proveedor:a.proveedor, rut:a._r, compra:c.id,
+        servicio:(CATS[c.categorias.find(k => SERV.has(k))] || "Servicio"), objeto:objeto(c), fuente:"", meses:0, mensual:null, moneda:null};
+      const men = its.filter(it => /mes|mensual/i.test(it.unidad || ""));
+      if (men.length){
+        r.meses = Math.max(...men.map(it => +it.cant || 0)); if (r.meses > 180) r.meses = 0; r.mensual = men.reduce((s, it) => s + (it.precio || 0), 0); r.moneda = men[0].moneda; r.fuente = "unidad mensual en ARCE";
+      } else {
+        r.meses = plazoTexto([c.descripcion, c.titulo, ...its.map(it => it.desc)].join(" "));
+        if (r.meses){ const tot = its.filter(it => it.total != null); r.moneda = tot[0] ? tot[0].moneda : null;
+          r.mensual = tot.length ? tot.filter(it => it.moneda === r.moneda).reduce((s, it) => s + it.total, 0) / r.meses : null; r.fuente = "plazo escrito en la descripción"; }
+      }
+      if (!r.meses){ r.mensual = null; r.fuente = ""; }
+      r.iniISO = a.fecha || c.publicado;
+      if (r.meses && r.iniISO){ r.ini = new Date(r.iniISO).getTime(); r.fin = sumarMeses(r.iniISO, r.meses); }
+      aplicarManual(r, MANUAL[clave], local[clave]);
+      lista.push(r);
+    }
+  }
+  // contratos cargados a mano que no están en ARCE
+  const extra = {...MANUAL}; for (const [k, x] of Object.entries(local)) extra[k] = x;
+  for (const [k, x] of Object.entries(extra)){
+    if (vistos.has(k) || x.borrar) continue;
+    if (x.compra && COMPRAS.some(c => c.id === x.compra)) continue;  // existe pero quedó afuera por filtros
+    if (em && !em({_n:norm(x.proveedor || ""), _r:rutDig(x.rut)})) continue;
+    const r = {clave:k, c:null, a:null, organismo:x.organismo || "–", proveedor:x.proveedor || "–", rut:rutDig(x.rut), compra:x.compra || "", servicio:x.servicio || "Servicio", objeto:x.servicio || "", fuente:"", meses:0, mensual:null, moneda:null};
+    aplicarManual(r, MANUAL[k], local[k]);
+    lista.push(r);
+  }
+  for (const r of lista){
+    r.mensualUSD = r.mensual != null && r.moneda ? r.mensual * (tasaUSD(r.moneda, r.iniISO) || 0) : null;
+    r.estado = !r.fin ? "sin" : r.fin < HOY ? "vencido" : r.fin - HOY < 365 * DIA ? "pronto" : "vigente";
+  }
+  return lista;
+}
+function aplicarManual(r, m, pend){
+  const x = pend || m; if (!x || x.borrar) return;
+  if (x.inicio){ r.iniISO = x.inicio; r.ini = new Date(x.inicio).getTime(); }
+  if (x.fin) r.fin = new Date(x.fin).getTime();
+  if (r.ini && r.fin) r.meses = Math.round((r.fin - r.ini) / (30.44 * DIA));
+  if (x.mensual != null && x.mensual !== ""){ r.mensual = +x.mensual; r.moneda = x.moneda || r.moneda || "UYU"; }
+  if (x.nota) r.nota = x.nota;
+  r.fuente = pend ? "cargado a mano (se publica en la próxima actualización)" : "cargado a mano";
+}
+
+function dibujarVenc(C){
+  let L = calcularContratos(C);
+  if (ST.vAmbito === "int") L = L.filter(r => /^intendencia/i.test(r.organismo));
+  const conPlazo = L.filter(r => r.fin), sin = L.filter(r => !r.fin);
+  let ver = ST.vVer === "sin" ? [] : ST.vVer === "todos" ? conPlazo : conPlazo.filter(r => r.fin >= HOY - 730 * DIA);
+  ver.sort((a, b) => a.organismo.localeCompare(b.organismo, "es") || a.fin - b.fin);
+  const pronto = conPlazo.filter(r => r.estado === "pronto").length, vig = conPlazo.filter(r => r.estado !== "vencido").length;
+  $("#vencNota").innerHTML = `${fNum(conPlazo.length)} contratos con plazo (${fNum(vig)} vigentes, <b style="color:var(--warn)">${fNum(pronto)} vencen en los próximos 12 meses</b>) · ${fNum(sin.length)} sin plazo informado en ARCE.
+    Inicio = fecha de adjudicación. El plazo sale de la unidad "mensual" o del texto del llamado; corregí o completá cualquier dato con “Editar”.`;
+  const COL = {vencido:"#9aa09d", pronto:cssv("--warn"), vigente:cssv("--acc")};
+  if (ST.vVer !== "sin" && ver.length){
+    $("#vencCv").style.display = ""; $("#vencCv").style.height = Math.min(2400, ver.length * 24 + 70) + "px";
+    const minX = Math.min(...ver.map(r => r.ini)), maxX = Math.max(HOY + 180 * DIA, ...ver.map(r => r.fin));
+    const lineaHoy = {id:"hoy", afterDatasetsDraw(ch){ const x = ch.scales.x.getPixelForValue(HOY), {top, bottom} = ch.chartArea, g = ch.ctx;
+      g.save(); g.strokeStyle = cssv("--bad"); g.setLineDash([4, 4]); g.beginPath(); g.moveTo(x, top); g.lineTo(x, bottom); g.stroke();
+      g.fillStyle = cssv("--bad"); g.font = "11px sans-serif"; g.fillText("hoy", x + 4, top + 10); g.restore(); }};
+    chart("cVenc", {type:"bar", plugins:[lineaHoy],
+      data:{labels:ver.map(r => corto(`${sinInt(r.organismo)} · ${r.proveedor}`, 44)),
+        datasets:[{label:"Contrato", data:ver.map(r => [r.ini, r.fin]), backgroundColor:ver.map(r => COL[r.estado]), borderSkipped:false, borderRadius:3, barPercentage:.75}]},
+      options:{indexAxis:"y", onClick:(e, el) => el.length && editarContrato(ver[el[0].index]),
+        scales:{x:{type:"linear", min:minX, max:maxX, ticks:{callback:x => new Date(x).toLocaleDateString("es-UY", {month:"short", year:"numeric"}), maxTicksLimit:12}},
+          y:{ticks:{autoSkip:false, font:{size:11}}}},
+        plugins:{legend:{display:false}, tooltip:{callbacks:{title:t => ver[t[0].dataIndex].objeto,
+          label:t => { const r = ver[t.dataIndex]; return [`${r.organismo} · ${r.proveedor}`, `${fFecha(new Date(r.ini).toISOString())} → ${fFecha(new Date(r.fin).toISOString())} (${fNum(r.meses)} meses)`,
+            r.mensual != null ? `Mensual: ${fMon(r.moneda, r.mensual)} (≈ ${fUSD(r.mensualUSD)})` : "Mensual: sin dato", `Fuente: ${r.fuente}`]; }}}}}});
+  } else { $("#vencCv").style.display = "none"; }
+  const filasT = ST.vVer === "sin" ? sin : [...ver].sort((a, b) => ((a.fin < HOY) - (b.fin < HOY)) || (a.fin < HOY ? b.fin - a.fin : a.fin - b.fin));
+  const ESTN = {vencido:"Vencido", pronto:"Vence pronto", vigente:"Vigente", sin:"Sin plazo"};
+  $("#vencTabla").innerHTML = filasT.length ? `<table><thead><tr><th>Organismo</th><th>Servicio</th><th>Adjudicatario</th><th>Inicio</th><th>Fin</th><th class="num">Restan</th><th class="num">Mensual</th><th class="num">≈ USD/mes</th><th>Fuente</th><th></th></tr></thead><tbody>
+    ${filasT.map((r, i) => `<tr data-i="${i}"><td>${esc(sinInt(r.organismo))}</td><td class="desc">${esc(corto(r.objeto, 60))}<div class="peq">${esc(r.servicio)}</div></td><td><b>${esc(corto(r.proveedor, 30))}</b></td>
+      <td>${r.ini ? fFecha(new Date(r.ini).toISOString()) : "–"}</td><td>${r.fin ? fFecha(new Date(r.fin).toISOString()) : "–"}</td>
+      <td class="num"><span class="est ${r.estado === "vigente" ? "abierto" : r.estado === "pronto" ? "eval" : "canc"}">${r.fin ? (r.fin < HOY ? ESTN.vencido : fNum((r.fin - HOY) / (30.44 * DIA)) + " meses") : ESTN.sin}</span></td>
+      <td class="num">${r.mensual != null ? fMon(r.moneda, r.mensual) : "–"}</td><td class="num">${r.mensualUSD ? fNum(r.mensualUSD) : "–"}</td>
+      <td class="peq">${esc(r.fuente || "–")}${r.nota ? `<br>${esc(r.nota)}` : ""}</td><td><button class="btn bEd">${r.fin ? "Editar" : "Completar"}</button></td></tr>`).join("")}</tbody></table>`
+    : `<div class="vacio">${ST.vVer === "sin" ? "No hay contratos sin plazo con estos filtros." : "No hay contratos de servicios de residuos con plazo con estos filtros. Probá con “Todos los organismos” o “Sin plazo”."}</div>`;
+  $("#vencTabla").querySelectorAll("tbody tr").forEach(tr => {
+    const r = filasT[+tr.dataset.i];
+    tr.querySelector(".bEd").onclick = e => { e.stopPropagation(); editarContrato(r); };
+    tr.onclick = () => r.c ? detalle(r.c) : editarContrato(r);
+  });
+  $("#bNuevoC").onclick = () => editarContrato(null);
+}
+
+function repoGH(){
+  const h = location.hostname, p = location.pathname.split("/").filter(Boolean);
+  return h.endsWith(".github.io") ? [h.split(".")[0], p[0] || "compras-uy"] : ["edukoolen-byte", "compras-uy"];
+}
+const isoDia = ms => ms ? new Date(ms).toISOString().slice(0, 10) : "";
+function editarContrato(r){
+  const nuevo = !r; r = r || {clave:"", organismo:"", proveedor:"", rut:"", compra:"", servicio:"", objeto:""};
+  const ints = [...new Set(COMPRAS.map(c => c.organismo).filter(o => /^intendencia/i.test(o)))].sort();
+  $("#panel").innerHTML = `
+    <button class="btn cerrar" onclick="cerrar()">Cerrar</button>
+    <div class="peq">${nuevo ? "Contrato que no está en ARCE" : "Compra " + esc(r.compra)}</div>
+    <h2>${nuevo ? "Agregar contrato" : esc(r.objeto)}</h2>
+    <form id="fC" class="formc">
+      ${nuevo ? `<label>Organismo<input name="organismo" list="lInt" required><datalist id="lInt">${ints.map(o => `<option>${esc(o)}</option>`).join("")}</datalist></label>
+        <label>Adjudicatario<input name="proveedor" required></label><label>RUT (opcional)<input name="rut"></label>
+        <label>Servicio<input name="servicio" placeholder="Recolección zona norte, disposición final…" required></label>`
+      : `<dl><dt>Organismo</dt><dd>${esc(r.organismo)}</dd><dt>Adjudicatario</dt><dd>${esc(r.proveedor)}${r.rut ? " · RUT " + esc(r.rut) : ""}</dd><dt>Dato actual</dt><dd>${esc(r.fuente || "sin plazo")}</dd></dl>`}
+      <div class="dos"><label>Inicio<input type="date" name="inicio" value="${isoDia(r.ini)}"></label><label>Fin / vencimiento<input type="date" name="fin" value="${isoDia(r.fin)}"></label></div>
+      <div class="dos"><label>Monto mensual<input name="mensual" inputmode="decimal" value="${r.mensual != null ? Math.round(r.mensual) : ""}"></label>
+        <label>Moneda<select name="moneda">${["UYU", "USD", "UYI", "EUR"].map(m => `<option ${m === (r.moneda || "UYU") ? "selected" : ""}>${m}</option>`).join("")}</select></label></div>
+      <label>Nota<input name="nota" value="${esc(r.nota || "")}" placeholder="Prórroga, fuente del dato, etc."></label>
+      <button class="btn prim" type="submit">Guardar</button> ${!nuevo && /mano/.test(r.fuente || "") ? `<button class="btn" type="button" id="bBorrarC">Borrar dato manual</button>` : ""}
+      <p class="peq">Al guardar se ve de inmediato en este navegador y se abre GitHub con los datos ya cargados: tocá <b>Create</b> (o “Submit new issue”). En la próxima actualización (máximo 2 horas) queda guardado para siempre y visible en cualquier dispositivo.</p>
+    </form>`;
+  document.body.classList.add("det");
+  const enviar = (datos) => {
+    const clave = datos.clave;
+    const local = leerLocalC(); local[clave] = datos; try { localStorage.setItem("contratos_pend", JSON.stringify(local)); } catch(e){}
+    const cuerpo = Object.entries(datos).filter(([, v]) => v !== "" && v != null).map(([k, v]) => `${k}: ${v}`).join("\n")
+      + "\n\n(Cargado desde la página de estadísticas. No editar el formato campo: valor.)";
+    const [ow, rp] = repoGH();
+    const titulo = `[contrato] ${sinInt(datos.organismo)} — ${datos.proveedor}${datos.borrar ? " (borrar)" : ""}`;
+    window.open(`https://github.com/${ow}/${rp}/issues/new?title=${encodeURIComponent(titulo)}&body=${encodeURIComponent(cuerpo)}`, "_blank", "noopener");
+    cerrar(); dibujarVenc(filtradas());
+  };
+  $("#fC").onsubmit = e => {
+    e.preventDefault(); const f = Object.fromEntries(new FormData(e.target).entries());
+    const datos = nuevo ? {clave:`manual|${norm(f.organismo)}|${norm(f.proveedor)}|${norm(f.servicio)}`.replace(/\s+/g, "-"), organismo:f.organismo, proveedor:f.proveedor, rut:rutDig(f.rut), servicio:f.servicio}
+      : {clave:r.clave, compra:r.compra, organismo:r.organismo, proveedor:r.proveedor, rut:r.rut};
+    Object.assign(datos, {inicio:f.inicio, fin:f.fin, mensual:f.mensual.replace(/[^\d.,]/g, ""), moneda:f.moneda, nota:f.nota});
+    if (!datos.fin){ alertaSuave("Poné al menos la fecha de fin."); return; }
+    enviar(datos);
+  };
+  const bB = $("#bBorrarC"); if (bB) bB.onclick = () => enviar({clave:r.clave, compra:r.compra, organismo:r.organismo, proveedor:r.proveedor, rut:r.rut, borrar:"si"});
+}
+function alertaSuave(t){ const p = document.createElement("div"); p.className = "peq"; p.style.color = "var(--bad)"; p.textContent = t; $("#fC").appendChild(p); setTimeout(() => p.remove(), 4000); }
+
 </script>
 </body>
 </html>

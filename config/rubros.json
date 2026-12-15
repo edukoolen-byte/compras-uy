@@ -12,7 +12,8 @@
         "\\bcestos? (de|para) (residuos|basura)",
         "\\bislas? de reciclaje\\b",
         "\\bpuntos? limpios?\\b",
-        "\\b(campana|campanas|iglu|iglues)\\b.{0,30}\\b(vidrio|reciclaj)"
+        "\\b(campana|campanas|iglu|iglues)\\b.{0,30}\\b(vidrio|reciclaj)",
+        "\\brecipientes? (con tapa )?(para|de) residuos"
       ],
       "excluir": [
         "\\bcontenedor(es)? (maritimo|de laboratorio|de muestras|isotermico|para muestras|hermetico)"
@@ -32,7 +33,9 @@
         "\\blava ?contenedor(es)?\\b",
         "\\b(roll ?off|ampliroll|multibalde|multilift|porta ?contenedor(es)?|portacontenedor(es)?)\\b",
         "\\blevanta ?contenedor(es)?\\b",
-        "\\b(prensa|compactadora|enfardadora) (de |para )?(residuos|carton|reciclab|pet|plastico)"
+        "\\b(prensa|compactadora|enfardadora) (de |para )?(residuos|carton|reciclab|pet|plastico)",
+        "\\b(succionador|subcionador|aspirador|aspiradora)\\w* (de )?residuos",
+        "\\bsuccionador\\w*\\b.{0,20}contenedor"
       ],
       "excluir": [
         "\\b(placa|rodillo|pison|canguro|vibro|vibrador|vibratori)\\b.{0,20}compactador",
@@ -80,7 +83,13 @@
         "\\bplanta de (clasificacion|reciclaje|compostaje|valorizacion|tratamiento de residuos)",
         "\\bcompostaje\\b",
         "\\bbiodigestor(es)?\\b",
-        "\\bvalorizacion de residuos"
+        "\\bvalorizacion de residuos",
+        "\\bplanta de residuos",
+        "\\b(tapado|cobertura) de (la )?basura",
+        "\\btriturad\\w* (de )?residuos",
+        "\\bdisp(osicion|\\.)? de residuos",
+        "\\bclasificacion (y analisis )?de residuos",
+        "\\bgestion de residuos solidos (industriales|urbanos)"
       ],
       "excluir": [],
       "codigos": [],
@@ -112,16 +121,29 @@
     {
       "id": "led",
       "grupo": "alumbrado",
-      "nombre": "Luminarias y lámparas (LED y otras)",
+      "nombre": "Luminarias y proyectores exteriores",
       "incluir": [
-        "\\bluminarias?\\b",
-        "\\b(lampara|lamparas|tubo|tubos|proyector|proyectores|reflector|reflectores|farol|faroles|foco|focos|artefacto|artefactos|panel|paneles|plafon|plafones|downlight|campana|campanas)\\b.{0,40}\\bled\\b",
-        "\\bled\\b.{0,25}\\b(\\d+ ?w|watts?|lm|lumen|e27|e40|t8|g13|iluminacion)"
+        "\\bluminarias?\\b.{0,40}\\b(viales?|exterior\\w*|intemperie|publica|urbana|peatonal\\w*|ornamental\\w*|parques?|plazas?|canchas?|deportiv\\w*|estadio|calles?|avenida|ruta|led)\\b",
+        "\\b(proyector|proyectores|reflector|reflectores)\\b.{0,40}\\b(led|exterior\\w*|intemperie|cancha|deportiv\\w*|\\d{3,4} ?w)\\b",
+        "\\b(farol|faroles|farola|farolas|columna ornamental)\\b",
+        "\\b(luminaria|luminarias|proyector|proyectores)\\b.{0,30}\\b(solar|solares|fotovoltaic\\w*)\\b"
       ],
       "excluir": [
-        "\\b(pantalla|pantallas|monitor|monitores|televisor|tv|cartel|carteleria|display|indicador|linterna|linternas|semaforo|baliza|balizas|tira|tiras|guirnalda)\\b"
+        "\\b(pantalla|pantallas|monitor|monitores|televisor|tv|cartel|carteleria|display|indicador|linterna|linternas|semaforo|baliza|balizas|tira|tiras|guirnalda)\\b",
+        "\\b(tubo|tubos|lampara|lamparas|foco|focos|dicroic\\w*|plafon|plafones|downlight|regleta|regletas|panel|paneles|emergencia|de adosar|embutir|fluorescente\\w*|tortuga|bajo consumo|oficina)\\b"
       ],
-      "codigos": []
+      "codigos": [],
+      "por_organismo": {
+        "_ayuda": "Reglas extra que solo aplican a estos organismos (intendencias compran luminarias casi siempre para alumbrado público).",
+        "organismo": "^intendencia",
+        "incluir": [
+          "\\bluminarias?\\b",
+          "\\b(proyector|proyectores|reflector|reflectores)\\b"
+        ],
+        "excluir": [
+          "\\b(emergencia|de adosar|embutir|fluorescente\\w*|oficina|panel|paneles|plafon|plafones)\\b"
+        ]
+      }
     },
     {
       "id": "telegestion_alumbrado",
@@ -203,7 +225,8 @@
         "\\b(residuos|basura|desechos)\\b"
       ],
       "excluir": [
-        "\\b(bolsa|bolsas|guante|guantes|tacho|tachos|papel|desechable|desechables)\\b"
+        "\\b(bolsa|bolsas|guante|guantes|tacho|tachos|papel|desechable|desechables)\\b",
+        "\\bresiduos de (antibioticos|plaguicidas|pesticidas|medicamentos veterinarios)"
       ],
       "codigos": [],
       "grupo": "residuos"
@@ -243,7 +266,71 @@
       "UYI": 6.72,
       "EUR": 46.5
     },
-    "maximo_por_corrida": 15
+    "maximo_por_corrida": 15,
+    "_ayuda_cotizaciones_anuales": "Pesos por unidad, promedio anual. USD: BCU interbancario (realidad.uy). UI: INE (promedio anual, datosuruguay.com). EUR: USD × EUR/USD anual de FRED (AEXUSEU). 2026 es parcial/estimado: actualizar al cerrar el año.",
+    "cotizaciones_anuales": {
+      "2017": {
+        "UYU": 1,
+        "USD": 28.681,
+        "UYI": 3.6279,
+        "EUR": 32.412
+      },
+      "2018": {
+        "UYU": 1,
+        "USD": 30.75,
+        "UYI": 3.8967,
+        "EUR": 36.337
+      },
+      "2019": {
+        "UYU": 1,
+        "USD": 35.288,
+        "UYI": 4.201,
+        "EUR": 39.501
+      },
+      "2020": {
+        "UYU": 1,
+        "USD": 42.056,
+        "UYI": 4.6053,
+        "EUR": 47.986
+      },
+      "2021": {
+        "UYU": 1,
+        "USD": 43.574,
+        "UYI": 4.9714,
+        "EUR": 51.548
+      },
+      "2022": {
+        "UYU": 1,
+        "USD": 41.126,
+        "UYI": 5.4214,
+        "EUR": 43.322
+      },
+      "2023": {
+        "UYU": 1,
+        "USD": 38.82,
+        "UYI": 5.7627,
+        "EUR": 41.992
+      },
+      "2024": {
+        "UYU": 1,
+        "USD": 40.228,
+        "UYI": 6.0395,
+        "EUR": 43.527
+      },
+      "2025": {
+        "UYU": 1,
+        "USD": 41.052,
+        "UYI": 6.3329,
+        "EUR": 46.413
+      },
+      "2026": {
+        "UYU": 1,
+        "USD": 40.2,
+        "UYI": 6.5825,
+        "EUR": 46.632
+      }
+    },
+    "monto_maximo_creible_usd": 100000000
   },
   "grupos": [
     {
