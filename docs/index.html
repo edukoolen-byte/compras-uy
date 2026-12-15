@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compras Estatales UY</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231f6f50'/><rect x='15' y='12' width='34' height='42' rx='5' fill='white'/><rect x='22' y='21' width='20' height='5' rx='2.5' fill='%231f6f50'/><rect x='22' y='31' width='20' height='5' rx='2.5' fill='%231f6f50'/><rect x='22' y='41' width='12' height='5' rx='2.5' fill='%231f6f50'/></svg>">
 <style>
 :root{
   --bg:#f6f5f1; --panel:#ffffff; --ink:#1d2421; --muted:#66706b; --line:#e2e0d8;
@@ -28,6 +29,12 @@ main{max-width:1400px;margin:auto;padding:16px 24px 60px}
 .filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 .filtros input,.filtros select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .filtros input[type=search]{min-width:260px;flex:1;max-width:420px}
+.filtros #fEmp{min-width:240px;max-width:340px}
+.emp{background:var(--panel);border:1px solid var(--acc);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.emp h2{font-size:17px;margin:0 0 2px}
+.emp .fila{display:flex;flex-wrap:wrap;gap:18px;margin-top:10px}
+.emp .fila div b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.lnk{color:var(--acc);cursor:pointer;text-decoration:underline}
 .btn{font:inherit;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .btn:hover{border-color:var(--acc)}
 .chk{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;white-space:nowrap}
@@ -84,6 +91,7 @@ a{color:var(--acc)}
     <input type="search" id="fTexto" placeholder="Buscar: organismo, objeto, ítem, proveedor…">
     <select id="fRubro"><option value="">Todos los rubros</option></select>
     <label class="chk"><input type="checkbox" id="fInt"> Solo intendencias</label>
+    <input type="search" id="fEmp" list="lEmp" placeholder="Empresa: nombre o RUT" autocomplete="off"><datalist id="lEmp"></datalist>
     <select id="fOrg"><option value="">Todos los organismos</option></select>
     <select id="fAnio"><option value="">Todos los años</option></select>
     <button class="btn" id="bCsv" title="Descargar lo que se ve, para abrir en Excel">Descargar Excel (CSV)</button>
@@ -143,6 +151,7 @@ Promise.all([
 ]).then(([c, m]) => {
   COMPRAS = c; META = m;
   (m.categorias||[]).forEach(x => { CATS[x.id] = x.nombre; GRUPO_DE[x.id] = x.grupo; });
+  for (const x of COMPRAS) for (const a of x.adjudicaciones){ a._n = norm(a.proveedor); a._r = rutDig(a.proveedor_id); }
   for (const x of COMPRAS) x._txt = norm([x.id, x.organismo, x.titulo, x.descripcion, x.tipo,
     ...x.items.map(i => i.desc), ...x.adjudicaciones.map(a => a.proveedor)].join(" "));
   $("#sub").textContent = `${fNum(COMPRAS.length)} compras · residuos, alumbrado LED, telegestión y medidores · actualizado ${fFH(m.actualizado)} · fuente: ARCE (datos abiertos OCDS)`;
@@ -159,7 +168,14 @@ function armarFiltros(){
   for (const o of orgs) $("#fOrg").insertAdjacentHTML("beforeend", `<option>${esc(o)}</option>`);
   const anios = [...new Set(COMPRAS.map(c => anio(c.publicado)).filter(Boolean))].sort().reverse();
   for (const a of anios) $("#fAnio").insertAdjacentHTML("beforeend", `<option>${a}</option>`);
-  ["#fTexto","#fRubro","#fOrg","#fAnio","#fInt"].forEach(s => $(s).addEventListener("input", render));
+  const emp = {};
+  for (const c of COMPRAS) for (const a of c.adjudicaciones){
+    const k = a._r || a._n; if (!k) continue;
+    const e = emp[k] ||= {rut:a._r, n:0, nombres:{}}; e.n++; e.nombres[a.proveedor] = (e.nombres[a.proveedor]||0) + 1; }
+  $("#lEmp").innerHTML = Object.values(emp).sort((a,b) => b.n - a.n).map(e => {
+    const nom = Object.entries(e.nombres).sort((a,b) => b[1]-a[1])[0][0];
+    return `<option value="${esc(nom)}${e.rut ? " · RUT " + e.rut : ""}">${e.n} adjudicaciones</option>`; }).join("");
+  ["#fTexto","#fRubro","#fOrg","#fAnio","#fInt","#fEmp"].forEach(s => $(s).addEventListener("input", render));
   try { const f = JSON.parse(localStorage.getItem("filtros") || "{}"); if (f.r && $("#fRubro").querySelector(`option[value="${f.r}"]`)) $("#fRubro").value = f.r; $("#fInt").checked = !!f.i; } catch(e){}
   $("#bCsv").onclick = descargarCsv;
 }
@@ -171,10 +187,57 @@ function armarTabs(){
 function filtradas(){
   const q = norm($("#fTexto").value).split(" ").filter(Boolean), r = $("#fRubro").value, o = $("#fOrg").value, a = $("#fAnio").value, soloInt = $("#fInt").checked;
   try { localStorage.setItem("filtros", JSON.stringify({r, i:soloInt})); } catch(e){}
+  const em = matchEmpresa();
   const okRubro = c => !r || (r.startsWith("g:") ? c.categorias.some(k => GRUPO_DE[k] === r.slice(2)) : c.categorias.includes(r));
   return COMPRAS.filter(c => okRubro(c) && (!soloInt || /^intendencia\b/i.test(c.organismo)) && (!o || c.organismo === o) && (!a || anio(c.publicado) === a)
-    && q.every(w => c._txt.includes(w)));
+    && q.every(w => c._txt.includes(w)) && (!em || c.adjudicaciones.some(em)));
 }
+
+// ---------- filtro por empresa (nombre o RUT)
+const rutDig = id => String(id || "").replace(/\D/g, "");
+function matchEmpresa(){
+  const v = $("#fEmp").value.trim(); if (!v) return null;
+  const m = v.match(/RUT\s*([\d.\s-]+)\s*$/i);
+  const soloNum = v.replace(/[\s.\-]/g, "").replace(/^R/i, "");
+  if (m || /^\d{6,}$/.test(soloNum)){ const dig = (m ? m[1] : soloNum).replace(/\D/g, ""); return a => a._r.includes(dig); }
+  const ws = norm(v).split(" ").filter(Boolean); return a => ws.every(w => a._n.includes(w));
+}
+function verEmpresa(nombre, rut){
+  $("#fEmp").value = rut ? `${nombre} · RUT ${rut}` : nombre;
+  cerrar(); tab = "adj"; armarTabs(); render(); window.scrollTo(0, 0);
+}
+function fichaEmpresa(C){
+  const em = matchEmpresa(); if (!em) return "";
+  const adj = [], nombres = {}, ruts = new Set(), orgs = {}, mon = {}, cats = {}, compras = new Set();
+  for (const c of C) for (const a of c.adjudicaciones) if (em(a)){
+    adj.push(a); compras.add(c.id); nombres[a.proveedor] = (nombres[a.proveedor]||0) + 1; if (a._r) ruts.add(a._r);
+    orgs[c.organismo] = (orgs[c.organismo]||0) + 1; c.categorias.forEach(k => cats[k] = (cats[k]||0) + 1);
+    for (const it of a.items) if (it.total != null) mon[it.moneda||"?"] = (mon[it.moneda||"?"]||0) + it.total;
+  }
+  if (!adj.length) return `<div class="emp"><b>No hay adjudicaciones de “${esc($("#fEmp").value)}”</b> con los filtros actuales. <span class="lnk" onclick="quitarEmpresa()">Quitar filtro de empresa</span></div>`;
+  const cot = META.cotizaciones_uyu || {}; let usd = 0;
+  for (const [m, x] of Object.entries(mon)) if (cot[m] && cot.USD) usd += x * cot[m] / cot.USD;
+  const fechas = adj.map(a => a.fecha).filter(Boolean).sort();
+  const nom = Object.entries(nombres).sort((a,b) => b[1]-a[1]).map(e => e[0]);
+  const topOrg = Object.entries(orgs).sort((a,b) => b[1]-a[1]);
+  const varios = ruts.size > 1 || (!ruts.size && nom.length > 1);
+  return `<div class="emp">
+    <span class="lnk" style="float:right" onclick="quitarEmpresa()">Quitar filtro</span>
+    <h2>${esc(nom[0])}</h2>
+    <div class="peq">${ruts.size === 1 ? "RUT " + esc([...ruts][0]) : ruts.size > 1 ? `${ruts.size} empresas coinciden con la búsqueda` : "sin RUT informado"}${nom.length > 1 && !varios ? " · también figura como: " + esc(nom.slice(1, 3).join(" / ")) : ""}${varios ? " · " + esc(nom.slice(0, 4).join(" / ")) : ""}</div>
+    <div class="fila">
+      <div><b>${fNum(adj.length)}</b><span class="peq">adjudicaciones</span></div>
+      <div><b>${fNum(compras.size)}</b><span class="peq">compras</span></div>
+      <div><b>${fNum(topOrg.length)}</b><span class="peq">organismos</span></div>
+      <div><b>${usd ? "USD " + fNum(usd) : "–"}</b><span class="peq">total aprox. en USD</span></div>
+      <div><b>${fechas.length ? fFecha(fechas[0]) + " – " + fFecha(fechas.at(-1)) : "–"}</b><span class="peq">período</span></div>
+    </div>
+    <div class="peq" style="margin-top:10px">Por moneda: ${Object.entries(mon).map(([m,x]) => fMon(m, x)).join(" · ") || "sin montos"}</div>
+    <div class="peq" style="margin-top:4px">Principales clientes: ${topOrg.slice(0, 5).map(([o,n]) => `${esc(o)} (${n})`).join(" · ")}</div>
+    <div style="margin-top:6px">${Object.entries(cats).sort((a,b) => b[1]-a[1]).slice(0, 5).map(([k]) => `<span class="chip">${esc(CATS[k]||k)}</span>`).join("")}</div>
+  </div>`;
+}
+function quitarEmpresa(){ $("#fEmp").value = ""; render(); }
 
 // ---------- tablas genéricas
 function tabla(cols, datos, clave){
@@ -218,7 +281,7 @@ function render(){
     conectar(detalle);
   } else if (tab === "todas" || tab === "mio"){
     const d = tab === "mio" ? C.filter(c => (MIO[c.id]||{}).e) : C;
-    v.innerHTML = tabla([
+    v.innerHTML = fichaEmpresa(C) + tabla([
       ...colCompra,
       {k:"estado", t:"Estado", v:c => estado(c)[0], h:c => `<span class="est ${estado(c)[1]}">${estado(c)[0]}</span>${tab==="mio"?`<div class="peq">Mío: ${esc(MIO[c.id].e)}</div>`:""}`},
       {k:"monto", t:"Adjudicado", cls:"num", v:c => Object.values(totales(c))[0], h:c => Object.entries(totales(c)).map(([m,x]) => fMon(m,x)).join("<br>")},
@@ -227,12 +290,13 @@ function render(){
     conectar(detalle);
   } else if (tab === "adj"){
     const d = [];
-    for (const c of C) for (const a of c.adjudicaciones) for (const it of a.items)
-      d.push({c, fecha:a.fecha, organismo:c.organismo, proveedor:a.proveedor, item:it.desc, cod:it.cod, cant:it.cant, unidad:it.unidad, precio:it.precio, moneda:it.moneda, total:it.total, cat:(it.cat||[]).map(k=>CATS[k]||k).join(", ")});
-    v.innerHTML = tabla([
+    const em = matchEmpresa();
+    for (const c of C) for (const a of c.adjudicaciones) if (!em || em(a)) for (const it of a.items)
+      d.push({c, fecha:a.fecha, organismo:c.organismo, proveedor:a.proveedor, rut:a._r, item:it.desc, cod:it.cod, cant:it.cant, unidad:it.unidad, precio:it.precio, moneda:it.moneda, total:it.total, cat:(it.cat||[]).map(k=>CATS[k]||k).join(", ")});
+    v.innerHTML = fichaEmpresa(C) + tabla([
       {k:"fecha", t:"Fecha", h:x => fFecha(x.fecha)},
       {k:"organismo", t:"Organismo"},
-      {k:"proveedor", t:"Proveedor", h:x => `<b>${esc(x.proveedor)}</b>`},
+      {k:"proveedor", t:"Proveedor", h:x => `<b>${esc(x.proveedor)}</b>${x.rut ? `<div class="peq">RUT ${esc(x.rut)}</div>` : ""}`},
       {k:"item", t:"Ítem", cls:"desc", h:x => `${esc(x.item)}<div class="peq">${x.cat ? esc(x.cat) : "ítem fuera del rubro"} · cód. ${esc(x.cod)}</div>`},
       {k:"cant", t:"Cant.", cls:"num", h:x => `${fNum(x.cant, 2).replace(/,00$/,"")} <span class="peq">${esc(x.unidad||"")}</span>`},
       {k:"precio", t:"Precio unit.", cls:"num", h:x => fMon(x.moneda, x.precio)},
@@ -240,7 +304,7 @@ function render(){
     ], d, ["fecha", -1]);
     conectar(x => detalle(x.c));
   } else if (tab === "prov" || tab === "org"){
-    const agr = {};
+    const agr = {}, emP = tab === "prov" ? matchEmpresa() : null;
     for (const c of C){
       if (tab === "org"){
         const g = agr[c.organismo] ||= {nombre:c.organismo, n:0, adj:0, UYU:0, USD:0, otras:0, cats:{}};
@@ -248,7 +312,8 @@ function render(){
         for (const [m,x] of Object.entries(totales(c))) (m==="UYU"||m==="USD") ? g[m]+=x : g.otras+=x;
         c.categorias.forEach(k => g.cats[k] = (g.cats[k]||0)+1);
       } else for (const a of c.adjudicaciones){
-        const g = agr[a.proveedor] ||= {nombre:a.proveedor, n:0, orgs:new Set(), UYU:0, USD:0, otras:0, cats:{}, ultima:""};
+        if (emP && !emP(a)) continue;
+        const g = agr[a._r || a._n] ||= {nombre:a.proveedor, rut:a._r, n:0, orgs:new Set(), UYU:0, USD:0, otras:0, cats:{}, ultima:""};
         g.n++; g.orgs.add(c.organismo); if ((a.fecha||"") > g.ultima) g.ultima = a.fecha;
         for (const it of a.items) if (it.total != null) (it.moneda==="UYU"||it.moneda==="USD") ? g[it.moneda]+=it.total : g.otras+=it.total;
         c.categorias.forEach(k => g.cats[k] = (g.cats[k]||0)+1);
@@ -259,15 +324,15 @@ function render(){
     const kp = tab === "prov"
       ? [[d.length,"proveedores con adjudicaciones"],[d.reduce((s,x)=>s+x.n,0),"adjudicaciones"],[fMon("USD", d.reduce((s,x)=>s+x.USD,0)),"total en USD"],[fMon("UYU", d.reduce((s,x)=>s+x.UYU,0)),"total en pesos"]]
       : [[d.length,"organismos compradores"],[C.length,"compras del rubro"],[fMon("USD", d.reduce((s,x)=>s+x.USD,0)),"adjudicado en USD"],[fMon("UYU", d.reduce((s,x)=>s+x.UYU,0)),"adjudicado en pesos"]];
-    v.innerHTML = `<div class="kpis">${kp.map(([a,b]) => `<div class="kpi"><div class="v">${typeof a==="number"?fNum(a):a}</div><div class="l">${b}</div></div>`).join("")}</div>` + tabla([
-      {k:"nombre", t: tab==="prov" ? "Proveedor" : "Organismo", h:x => `<b>${esc(x.nombre)}</b><div>${topCats(x)}</div>`},
+    v.innerHTML = (tab === "prov" ? fichaEmpresa(C) : "") + `<div class="kpis">${kp.map(([a,b]) => `<div class="kpi"><div class="v">${typeof a==="number"?fNum(a):a}</div><div class="l">${b}</div></div>`).join("")}</div>` + tabla([
+      {k:"nombre", t: tab==="prov" ? "Proveedor" : "Organismo", h:x => `<b>${esc(x.nombre)}</b>${x.rut ? ` <span class="peq">RUT ${esc(x.rut)}</span>` : ""}<div>${topCats(x)}</div>`},
       {k:"n", t: tab==="prov" ? "Adjudicaciones" : "Compras", cls:"num", h:x => `${fNum(x.n)}<div class="barra" style="width:${Math.round(80*x.n/max)}px;margin-left:auto"></div>`},
       tab==="prov" ? {k:"orgs", t:"Organismos clientes", cls:"num", v:x => x.orgs.size} : {k:"adj", t:"Con adjudicación", cls:"num"},
       {k:"USD", t:"Total USD", cls:"num", h:x => x.USD ? fNum(x.USD) : "–"},
       {k:"UYU", t:"Total $", cls:"num", h:x => x.UYU ? fNum(x.UYU) : "–"},
       ...(tab==="prov" ? [{k:"ultima", t:"Última", h:x => fFecha(x.ultima)}] : []),
     ], d, ["n", -1]);
-    conectar(x => { $("#fTexto").value = x.nombre; tab = "todas"; armarTabs(); render(); });
+    conectar(x => tab === "prov" ? verEmpresa(x.nombre, x.rut) : (() => { $("#fOrg").value = x.nombre; tab = "todas"; armarTabs(); render(); })());
   }
 }
 
@@ -294,7 +359,7 @@ function detalle(c){
     <h3>Ítems del llamado</h3>
     ${c.items.length ? `<table><tbody>${c.items.map(i => `<tr><td>${esc(i.desc)}<div class="peq">cód. ${esc(i.cod)}</div></td><td class="num">${fNum(i.cant,2).replace(/,00$/,"")} ${esc(i.unidad||"")}</td></tr>`).join("")}</tbody></table>` : `<div class="peq">Sin ítems publicados (puede ser una compra sin llamado).</div>`}
     <h3>Adjudicaciones</h3>
-    ${c.adjudicaciones.length ? c.adjudicaciones.map(a => `<div style="margin-bottom:12px"><b>${esc(a.proveedor)}</b> <span class="peq">${fFecha(a.fecha)} · RUT/ID ${esc(a.proveedor_id)}</span>
+    ${c.adjudicaciones.length ? c.adjudicaciones.map(a => `<div style="margin-bottom:12px"><b class="lnk" title="Ver todas sus adjudicaciones" onclick='verEmpresa(${JSON.stringify(a.proveedor).replace(/'/g,"&#39;")}, "${esc(a._r||"")}")'>${esc(a.proveedor)}</b> <span class="peq">${fFecha(a.fecha)} · RUT/ID ${esc(a.proveedor_id)}</span>
       <table><tbody>${a.items.map(i => `<tr><td>${esc(i.desc)}</td><td class="num">${fNum(i.cant,2).replace(/,00$/,"")}</td><td class="num">${fMon(i.moneda,i.precio)}</td><td class="num"><b>${fMon(i.moneda,i.total)}</b></td></tr>`).join("")}</tbody></table></div>`).join("") : `<div class="peq">Todavía no hay adjudicación publicada.</div>`}
     <h3>Historial</h3>
     <div class="linea">${c.eventos.map(ev => `<div>${fFH(ev.fecha)} — ${TIP[ev.tipo]||esc(ev.tipo)} <a class="peq" href="http://www.comprasestatales.gub.uy/ocds/release/${esc(ev.release)}" target="_blank" rel="noopener">datos</a></div>`).join("")}</div>`;
@@ -314,7 +379,7 @@ function descargarCsv(){
     return '"' + String(x).replace(/"/g,'""') + '"'; };
   const extra = tab === "abiertos" || tab === "todas" || tab === "mio"
     ? [["ID compra", x => x.id], ["Link ARCE", x => x.url], ["Rubros", x => x.categorias.map(k=>CATS[k]||k).join(", ")]]
-    : tab === "adj" ? [["Moneda", x => x.moneda], ["ID compra", x => x.c.id], ["Link ARCE", x => x.c.url]] : [];
+    : tab === "adj" ? [["RUT", x => x.rut], ["Moneda", x => x.moneda], ["ID compra", x => x.c.id], ["Link ARCE", x => x.c.url]] : [];
   const cab = [...cols.map(c => c.t), ...extra.map(e => e[0])];
   const lin = filas.datos.map(x => [...cols.map(c => txt(val(c)(x))), ...extra.map(e => txt(e[1](x)))].join(";"));
   const blob = new Blob(["﻿" + [cab.join(";"), ...lin].join("\r\n")], {type:"text/csv;charset=utf-8"});
