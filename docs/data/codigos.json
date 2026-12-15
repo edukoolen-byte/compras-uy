@@ -23,7 +23,7 @@
  {
   "cod": "10499",
   "desc": "LAMPARA LED",
-  "veces": 3491,
+  "veces": 3493,
   "cat": [
    "led"
   ]
@@ -47,7 +47,7 @@
  {
   "cod": "69388",
   "desc": "FOCO LED",
-  "veces": 1768,
+  "veces": 1770,
   "cat": [
    "led"
   ]
@@ -208,7 +208,7 @@
  {
   "cod": "75328",
   "desc": "GESTION DE RESIDUOS SANITARIOS PELIGROSOS",
-  "veces": 145,
+  "veces": 146,
   "cat": [
    "especiales"
   ]
@@ -784,6 +784,14 @@
   ]
  },
  {
+  "cod": "78660",
+  "desc": "INSTALACION DE PANEL LED",
+  "veces": 14,
+  "cat": [
+   "led"
+  ]
+ },
+ {
   "cod": "77547",
   "desc": "KIT DE SCREENING DE RESIDUOS DE ANTIBIOTICOS EN LECHE",
   "veces": 14,
@@ -829,14 +837,6 @@
   "veces": 13,
   "cat": [
    "tratamiento"
-  ]
- },
- {
-  "cod": "78660",
-  "desc": "INSTALACION DE PANEL LED",
-  "veces": 13,
-  "cat": [
-   "led"
   ]
  },
  {
