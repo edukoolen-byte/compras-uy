@@ -64,7 +64,7 @@
  {
   "cod": "8808",
   "desc": "ARRENDAMIENTO DE VOLQUETA",
-  "veces": 728,
+  "veces": 729,
   "cat": [
    "contenedores"
   ]
@@ -144,7 +144,7 @@
  {
   "cod": "67377",
   "desc": "TRANSPORTE DE RESIDUOS",
-  "veces": 139,
+  "veces": 140,
   "cat": [
    "recoleccion"
   ]
@@ -158,19 +158,19 @@
   ]
  },
  {
+  "cod": "65175",
+  "desc": "GESTION DE RESIDUOS INDUSTRIALES",
+  "veces": 123,
+  "cat": [
+   "especiales"
+  ]
+ },
+ {
   "cod": "71699",
   "desc": "LUMINARIA PARA LAMPARA LED",
   "veces": 123,
   "cat": [
    "led"
-  ]
- },
- {
-  "cod": "65175",
-  "desc": "GESTION DE RESIDUOS INDUSTRIALES",
-  "veces": 122,
-  "cat": [
-   "especiales"
   ]
  },
  {
@@ -1289,6 +1289,14 @@
   "cod": "11925",
   "desc": "FAROL LATERAL",
   "veces": 2,
+  "cat": [
+   "led"
+  ]
+ },
+ {
+  "cod": "12915",
+  "desc": "FAROL DE CABINA",
+  "veces": 1,
   "cat": [
    "led"
   ]
