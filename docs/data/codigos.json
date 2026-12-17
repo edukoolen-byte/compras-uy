@@ -39,7 +39,7 @@
  {
   "cod": "67250",
   "desc": "PALA PARA RESIDUOS",
-  "veces": 1122,
+  "veces": 1123,
   "cat": [
    "otros"
   ]
@@ -1000,6 +1000,14 @@
   "veces": 4,
   "cat": [
    "led"
+  ]
+ },
+ {
+  "cod": "102444",
+  "desc": "SERVICIO DE DESTRUCCION Y DISPOSICION FINAL DE ELEMENTOS DE PROTECCION Y SEGURIDAD POLICIAL Y/O MILITAR",
+  "veces": 3,
+  "cat": [
+   "tratamiento"
   ]
  },
  {
