@@ -23,7 +23,7 @@
  {
   "cod": "936",
   "desc": "RECOLECCION DE RESIDUOS",
-  "veces": 1912,
+  "veces": 1913,
   "cat": [
    "recoleccion"
   ]
@@ -39,7 +39,7 @@
  {
   "cod": "67250",
   "desc": "PALA PARA RESIDUOS",
-  "veces": 1121,
+  "veces": 1122,
   "cat": [
    "otros"
   ]
@@ -112,7 +112,7 @@
  {
   "cod": "77738",
   "desc": "GESTION DE RESIDUOS SOLIDOS INDUSTRIALES Y ASIMILABLES",
-  "veces": 247,
+  "veces": 248,
   "cat": [
    "tratamiento"
   ]
@@ -120,7 +120,7 @@
  {
   "cod": "39424",
   "desc": "SERVICIO DE DESTRUCCION Y DISPOSICION FINAL DE MEDICAMENTOS",
-  "veces": 190,
+  "veces": 192,
   "cat": [
    "tratamiento"
   ]
@@ -1109,6 +1109,14 @@
   ]
  },
  {
+  "cod": "65343",
+  "desc": "FAROL SEÑALERO DELANTERO (PARA MOTO)",
+  "veces": 2,
+  "cat": [
+   "led"
+  ]
+ },
+ {
   "cod": "100181",
   "desc": "PRESA CENTRAL Y VERTEDERO UTE",
   "veces": 2,
@@ -1294,6 +1302,14 @@
   ]
  },
  {
+  "cod": "122428",
+  "desc": "LUMINARIA LED CON TRIPODE PARA EXTERIOR",
+  "veces": 1,
+  "cat": [
+   "led"
+  ]
+ },
+ {
   "cod": "12915",
   "desc": "FAROL DE CABINA",
   "veces": 1,
@@ -1416,14 +1432,6 @@
  {
   "cod": "3062",
   "desc": "REFLECTOR PARA ARTEFACTO PEATONAL",
-  "veces": 1,
-  "cat": [
-   "led"
-  ]
- },
- {
-  "cod": "65343",
-  "desc": "FAROL SEÑALERO DELANTERO (PARA MOTO)",
   "veces": 1,
   "cat": [
    "led"
