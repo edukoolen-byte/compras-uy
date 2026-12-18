@@ -39,7 +39,7 @@
  {
   "cod": "67250",
   "desc": "PALA PARA RESIDUOS",
-  "veces": 1123,
+  "veces": 1124,
   "cat": [
    "otros"
   ]
@@ -64,7 +64,7 @@
  {
   "cod": "8808",
   "desc": "ARRENDAMIENTO DE VOLQUETA",
-  "veces": 729,
+  "veces": 730,
   "cat": [
    "contenedores"
   ]
@@ -104,7 +104,7 @@
  {
   "cod": "8201",
   "desc": "CONTENEDOR PLASTICO DE RESIDUOS DOMICILIARIOS DE 2 RUEDAS",
-  "veces": 298,
+  "veces": 299,
   "cat": [
    "contenedores"
   ]
@@ -120,7 +120,7 @@
  {
   "cod": "39424",
   "desc": "SERVICIO DE DESTRUCCION Y DISPOSICION FINAL DE MEDICAMENTOS",
-  "veces": 192,
+  "veces": 193,
   "cat": [
    "tratamiento"
   ]
@@ -128,7 +128,7 @@
  {
   "cod": "75328",
   "desc": "GESTION DE RESIDUOS SANITARIOS PELIGROSOS",
-  "veces": 146,
+  "veces": 148,
   "cat": [
    "especiales"
   ]
