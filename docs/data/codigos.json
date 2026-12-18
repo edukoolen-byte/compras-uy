@@ -1003,6 +1003,14 @@
   ]
  },
  {
+  "cod": "104270",
+  "desc": "MEDIDOR DE AGUA POTABLE",
+  "veces": 3,
+  "cat": [
+   "medidor_agua"
+  ]
+ },
+ {
   "cod": "102444",
   "desc": "SERVICIO DE DESTRUCCION Y DISPOSICION FINAL DE ELEMENTOS DE PROTECCION Y SEGURIDAD POLICIAL Y/O MILITAR",
   "veces": 3,
