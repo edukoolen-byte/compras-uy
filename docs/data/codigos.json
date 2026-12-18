@@ -112,7 +112,7 @@
  {
   "cod": "77738",
   "desc": "GESTION DE RESIDUOS SOLIDOS INDUSTRIALES Y ASIMILABLES",
-  "veces": 248,
+  "veces": 251,
   "cat": [
    "tratamiento"
   ]
@@ -375,17 +375,17 @@
   ]
  },
  {
-  "cod": "75756",
-  "desc": "CONTENEDOR DE RESIDUOS VOLCADOR",
+  "cod": "78207",
+  "desc": "CONTENEDOR DE RESIDUOS DE ACERO INOXIDABLE CON TAPA Y PEDAL",
   "veces": 27,
   "cat": [
    "contenedores"
   ]
  },
  {
-  "cod": "78207",
-  "desc": "CONTENEDOR DE RESIDUOS DE ACERO INOXIDABLE CON TAPA Y PEDAL",
-  "veces": 26,
+  "cod": "75756",
+  "desc": "CONTENEDOR DE RESIDUOS VOLCADOR",
+  "veces": 27,
   "cat": [
    "contenedores"
   ]
