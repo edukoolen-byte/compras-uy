@@ -23,7 +23,7 @@
  {
   "cod": "936",
   "desc": "RECOLECCION DE RESIDUOS",
-  "veces": 1913,
+  "veces": 1915,
   "cat": [
    "recoleccion"
   ]
@@ -39,7 +39,7 @@
  {
   "cod": "67250",
   "desc": "PALA PARA RESIDUOS",
-  "veces": 1124,
+  "veces": 1125,
   "cat": [
    "otros"
   ]
@@ -297,7 +297,7 @@
  {
   "cod": "69835",
   "desc": "LUMINARIA SOLAR LED",
-  "veces": 41,
+  "veces": 42,
   "cat": [
    "led"
   ]
