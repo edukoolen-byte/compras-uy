@@ -80,7 +80,7 @@
  {
   "cod": "11847",
   "desc": "RECOLECCION DE RESIDUOS HOSPITALARIOS",
-  "veces": 386,
+  "veces": 387,
   "cat": [
    "especiales"
   ]
@@ -214,19 +214,19 @@
   ]
  },
  {
+  "cod": "3135",
+  "desc": "MEDIDOR DE DISTANCIA ELECTRONICO",
+  "veces": 88,
+  "cat": [
+   "medidor_electrico"
+  ]
+ },
+ {
   "cod": "5705",
   "desc": "CAMION COMPACTADOR DE RESIDUOS DE CARGA TRASERA",
   "veces": 88,
   "cat": [
    "vehiculos"
-  ]
- },
- {
-  "cod": "3135",
-  "desc": "MEDIDOR DE DISTANCIA ELECTRONICO",
-  "veces": 87,
-  "cat": [
-   "medidor_electrico"
   ]
  },
  {
