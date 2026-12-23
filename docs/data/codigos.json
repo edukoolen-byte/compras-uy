@@ -64,7 +64,7 @@
  {
   "cod": "8808",
   "desc": "ARRENDAMIENTO DE VOLQUETA",
-  "veces": 730,
+  "veces": 731,
   "cat": [
    "contenedores"
   ]
@@ -1315,6 +1315,14 @@
   "veces": 2,
   "cat": [
    "led"
+  ]
+ },
+ {
+  "cod": "104416",
+  "desc": "CAMION ROLL ON - ROLL OFF",
+  "veces": 1,
+  "cat": [
+   "vehiculos"
   ]
  },
  {
