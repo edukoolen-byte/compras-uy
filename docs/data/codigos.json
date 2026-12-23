@@ -23,7 +23,7 @@
  {
   "cod": "936",
   "desc": "RECOLECCION DE RESIDUOS",
-  "veces": 1915,
+  "veces": 1919,
   "cat": [
    "recoleccion"
   ]
@@ -174,17 +174,17 @@
   ]
  },
  {
-  "cod": "68287",
-  "desc": "SERVICIO DE DESTRUCCION Y DISPOSICION FINAL DE PRODUCTOS QUIMICOS",
+  "cod": "69894",
+  "desc": "SERVICIO DE DESTRUCCION Y DISPOSICION FINAL DE EQUIPOS ELECTRONICOS",
   "veces": 105,
   "cat": [
    "tratamiento"
   ]
  },
  {
-  "cod": "69894",
-  "desc": "SERVICIO DE DESTRUCCION Y DISPOSICION FINAL DE EQUIPOS ELECTRONICOS",
-  "veces": 104,
+  "cod": "68287",
+  "desc": "SERVICIO DE DESTRUCCION Y DISPOSICION FINAL DE PRODUCTOS QUIMICOS",
+  "veces": 105,
   "cat": [
    "tratamiento"
   ]
@@ -216,7 +216,7 @@
  {
   "cod": "3135",
   "desc": "MEDIDOR DE DISTANCIA ELECTRONICO",
-  "veces": 88,
+  "veces": 89,
   "cat": [
    "medidor_electrico"
   ]
@@ -407,6 +407,14 @@
   ]
  },
  {
+  "cod": "10353",
+  "desc": "PROYECTOR HERMETICO TIPO IP65",
+  "veces": 24,
+  "cat": [
+   "led"
+  ]
+ },
+ {
   "cod": "79787",
   "desc": "SERVICIO DE RETIRO Y DISPOSICION FINAL DE BIENES",
   "veces": 24,
@@ -420,14 +428,6 @@
   "veces": 24,
   "cat": [
    "tratamiento"
-  ]
- },
- {
-  "cod": "10353",
-  "desc": "PROYECTOR HERMETICO TIPO IP65",
-  "veces": 23,
-  "cat": [
-   "led"
   ]
  },
  {
@@ -931,6 +931,14 @@
   ]
  },
  {
+  "cod": "100571",
+  "desc": "PROYECTOR HERMETICO TIPO IP66",
+  "veces": 4,
+  "cat": [
+   "led"
+  ]
+ },
+ {
   "cod": "78894",
   "desc": "GESTION DE PLANTA DE COMPOSTAJE",
   "veces": 4,
@@ -1066,14 +1074,6 @@
   "veces": 3,
   "cat": [
    "alumbrado_publico"
-  ]
- },
- {
-  "cod": "100571",
-  "desc": "PROYECTOR HERMETICO TIPO IP66",
-  "veces": 3,
-  "cat": [
-   "led"
   ]
  },
  {
@@ -1313,6 +1313,14 @@
   "cod": "11925",
   "desc": "FAROL LATERAL",
   "veces": 2,
+  "cat": [
+   "led"
+  ]
+ },
+ {
+  "cod": "123399",
+  "desc": "LUMINARIA TIPO GUIRNALDA PARA EXTERIOR",
+  "veces": 1,
   "cat": [
    "led"
   ]
