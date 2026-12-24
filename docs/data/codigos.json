@@ -576,6 +576,14 @@
   ]
  },
  {
+  "cod": "5391",
+  "desc": "FAROL TRASERO",
+  "veces": 11,
+  "cat": [
+   "led"
+  ]
+ },
+ {
   "cod": "29477",
   "desc": "EQUIPO DE TRATAMIENTO DE RESIDUOS",
   "veces": 11,
@@ -643,14 +651,6 @@
  {
   "cod": "73913",
   "desc": "LUMINARIA TIPO FAROLA CONICA",
-  "veces": 10,
-  "cat": [
-   "led"
-  ]
- },
- {
-  "cod": "5391",
-  "desc": "FAROL TRASERO",
   "veces": 10,
   "cat": [
    "led"
