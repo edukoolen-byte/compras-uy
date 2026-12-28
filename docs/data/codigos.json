@@ -23,7 +23,7 @@
  {
   "cod": "936",
   "desc": "RECOLECCION DE RESIDUOS",
-  "veces": 1919,
+  "veces": 1921,
   "cat": [
    "recoleccion"
   ]
@@ -120,7 +120,7 @@
  {
   "cod": "39424",
   "desc": "SERVICIO DE DESTRUCCION Y DISPOSICION FINAL DE MEDICAMENTOS",
-  "veces": 193,
+  "veces": 194,
   "cat": [
    "tratamiento"
   ]
@@ -232,7 +232,7 @@
  {
   "cod": "75158",
   "desc": "SERVICIO DE DESTRUCCION Y DISPOSICION FINAL DE MATERIAL MEDICO QUIRURGICO Y/O INSUMOS MEDICOS",
-  "veces": 65,
+  "veces": 66,
   "cat": [
    "tratamiento"
   ]
@@ -512,6 +512,14 @@
   ]
  },
  {
+  "cod": "68967",
+  "desc": "BARREDORA SOPLADORA DE ARRASTRE",
+  "veces": 14,
+  "cat": [
+   "vehiculos"
+  ]
+ },
+ {
   "cod": "44129",
   "desc": "CONSTRUCCION DE RECINTO PARA RESIDUOS",
   "veces": 14,
@@ -525,14 +533,6 @@
   "veces": 14,
   "cat": [
    "led"
-  ]
- },
- {
-  "cod": "68967",
-  "desc": "BARREDORA SOPLADORA DE ARRASTRE",
-  "veces": 13,
-  "cat": [
-   "vehiculos"
   ]
  },
  {
@@ -1315,6 +1315,14 @@
   "veces": 2,
   "cat": [
    "led"
+  ]
+ },
+ {
+  "cod": "104382",
+  "desc": "SERVICIO DE SUSTITUCION DE MEDIDOR DE AGUA POTABLE",
+  "veces": 1,
+  "cat": [
+   "medidor_agua"
   ]
  },
  {
