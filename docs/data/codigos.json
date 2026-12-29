@@ -23,7 +23,7 @@
  {
   "cod": "936",
   "desc": "RECOLECCION DE RESIDUOS",
-  "veces": 1921,
+  "veces": 1922,
   "cat": [
    "recoleccion"
   ]
@@ -144,7 +144,7 @@
  {
   "cod": "67377",
   "desc": "TRANSPORTE DE RESIDUOS",
-  "veces": 140,
+  "veces": 141,
   "cat": [
    "recoleccion"
   ]
@@ -1125,6 +1125,14 @@
   ]
  },
  {
+  "cod": "6002",
+  "desc": "OPTICA DE FAROL IZQUIERDO",
+  "veces": 2,
+  "cat": [
+   "led"
+  ]
+ },
+ {
   "cod": "92401",
   "desc": "MEDIDOR POTENCIAS TRIFASICAS DIRECTAS",
   "veces": 2,
@@ -1326,6 +1334,22 @@
   ]
  },
  {
+  "cod": "65623",
+  "desc": "CAMBIO DE FAROL",
+  "veces": 1,
+  "cat": [
+   "led"
+  ]
+ },
+ {
+  "cod": "122673",
+  "desc": "ANALISIS DE LODOS Y LIXIVIADOS",
+  "veces": 1,
+  "cat": [
+   "tratamiento"
+  ]
+ },
+ {
   "cod": "104382",
   "desc": "SERVICIO DE SUSTITUCION DE MEDIDOR DE AGUA POTABLE",
   "veces": 1,
@@ -1504,14 +1528,6 @@
  {
   "cod": "13059",
   "desc": "LUMINARIA COLGANTE TIPO ES-2000",
-  "veces": 1,
-  "cat": [
-   "led"
-  ]
- },
- {
-  "cod": "6002",
-  "desc": "OPTICA DE FAROL IZQUIERDO",
   "veces": 1,
   "cat": [
    "led"
