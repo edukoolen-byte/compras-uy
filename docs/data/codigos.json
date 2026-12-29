@@ -1125,6 +1125,14 @@
   ]
  },
  {
+  "cod": "92401",
+  "desc": "MEDIDOR POTENCIAS TRIFASICAS DIRECTAS",
+  "veces": 2,
+  "cat": [
+   "medidor_electrico"
+  ]
+ },
+ {
   "cod": "65343",
   "desc": "FAROL SEÑALERO DELANTERO (PARA MOTO)",
   "veces": 2,
@@ -1395,14 +1403,6 @@
   "veces": 1,
   "cat": [
    "vehiculos"
-  ]
- },
- {
-  "cod": "92401",
-  "desc": "MEDIDOR POTENCIAS TRIFASICAS DIRECTAS",
-  "veces": 1,
-  "cat": [
-   "medidor_electrico"
   ]
  },
  {
