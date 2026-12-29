@@ -23,7 +23,7 @@
  {
   "cod": "936",
   "desc": "RECOLECCION DE RESIDUOS",
-  "veces": 1922,
+  "veces": 1924,
   "cat": [
    "recoleccion"
   ]
@@ -31,7 +31,7 @@
  {
   "cod": "74594",
   "desc": "RECOLECCION DE RESIDUOS SANITARIOS PELIGROSOS",
-  "veces": 1423,
+  "veces": 1442,
   "cat": [
    "especiales"
   ]
@@ -47,7 +47,7 @@
  {
   "cod": "63362",
   "desc": "CONTENEDOR DE RESIDUOS HOSPITALARIOS",
-  "veces": 752,
+  "veces": 753,
   "cat": [
    "contenedores",
    "especiales"
@@ -552,6 +552,14 @@
   ]
  },
  {
+  "cod": "29477",
+  "desc": "EQUIPO DE TRATAMIENTO DE RESIDUOS",
+  "veces": 12,
+  "cat": [
+   "tratamiento"
+  ]
+ },
+ {
   "cod": "69193",
   "desc": "CLASIFICACION Y ANALISIS DE RESIDUOS",
   "veces": 12,
@@ -581,14 +589,6 @@
   "veces": 11,
   "cat": [
    "led"
-  ]
- },
- {
-  "cod": "29477",
-  "desc": "EQUIPO DE TRATAMIENTO DE RESIDUOS",
-  "veces": 11,
-  "cat": [
-   "tratamiento"
   ]
  },
  {
