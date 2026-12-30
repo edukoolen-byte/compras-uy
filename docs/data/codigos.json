@@ -174,16 +174,16 @@
   ]
  },
  {
-  "cod": "69894",
-  "desc": "SERVICIO DE DESTRUCCION Y DISPOSICION FINAL DE EQUIPOS ELECTRONICOS",
-  "veces": 105,
+  "cod": "68287",
+  "desc": "SERVICIO DE DESTRUCCION Y DISPOSICION FINAL DE PRODUCTOS QUIMICOS",
+  "veces": 106,
   "cat": [
    "tratamiento"
   ]
  },
  {
-  "cod": "68287",
-  "desc": "SERVICIO DE DESTRUCCION Y DISPOSICION FINAL DE PRODUCTOS QUIMICOS",
+  "cod": "69894",
+  "desc": "SERVICIO DE DESTRUCCION Y DISPOSICION FINAL DE EQUIPOS ELECTRONICOS",
   "veces": 105,
   "cat": [
    "tratamiento"
