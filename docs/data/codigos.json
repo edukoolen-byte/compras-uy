@@ -867,6 +867,14 @@
   ]
  },
  {
+  "cod": "102271",
+  "desc": "ARTEFACTO PARA ALUMBRADO PUBLICO",
+  "veces": 5,
+  "cat": [
+   "alumbrado_publico"
+  ]
+ },
+ {
   "cod": "102476",
   "desc": "ACONDICIONAMIENTO DE VOLQUETA",
   "veces": 5,
@@ -1066,14 +1074,6 @@
   "cat": [
    "especiales",
    "tratamiento"
-  ]
- },
- {
-  "cod": "102271",
-  "desc": "ARTEFACTO PARA ALUMBRADO PUBLICO",
-  "veces": 3,
-  "cat": [
-   "alumbrado_publico"
   ]
  },
  {
